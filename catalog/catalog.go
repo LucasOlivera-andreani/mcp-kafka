@@ -193,6 +193,11 @@ func Validate(c Cluster) error {
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return fmt.Errorf("schema_registry_url %q inválida: debe ser una URL http o https", c.SchemaRegistryURL)
 	}
+	if c.TLSCAFile != "" {
+		if st, err := os.Stat(c.TLSCAFile); err != nil || st.IsDir() {
+			return fmt.Errorf("tls_ca_file %q no existe o no es un archivo", c.TLSCAFile)
+		}
+	}
 	return nil
 }
 

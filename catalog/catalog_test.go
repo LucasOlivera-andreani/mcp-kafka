@@ -94,6 +94,18 @@ func TestAddInvalid(t *testing.T) { // ES_SPEC1_012 / 023
 	}
 }
 
+func TestAddMissingCAFile(t *testing.T) { // QA-04
+	r, p := newReg(t)
+	c := valid("ca")
+	c.TLSCAFile = filepath.Join(t.TempDir(), "no-existe.pem")
+	if err := r.Add(c); err == nil || !strings.Contains(err.Error(), "tls_ca_file") {
+		t.Fatalf("debía rechazar CA inexistente: %v", err)
+	}
+	if _, err := os.Stat(p); err == nil {
+		t.Error("no debe crearse el archivo")
+	}
+}
+
 func TestUpdateAndOverride(t *testing.T) { // ES_SPEC1_013 / 014 / 015
 	r, _ := newReg(t)
 	if err := r.Update("nada", "x:1", "", ""); err == nil || !strings.Contains(err.Error(), "add_cluster") {
