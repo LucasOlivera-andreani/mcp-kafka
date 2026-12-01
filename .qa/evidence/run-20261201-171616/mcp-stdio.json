@@ -1,0 +1,388 @@
+{
+ "SPEC4_004_tools_list": [
+  {
+   "method": "tools/list",
+   "params": {},
+   "elapsed_s": 0.0,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "tools": [
+      {
+       "description": "Describe a kafka topic",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "submitter": {
+          "type": "string",
+          "description": "The name of the thing calling this tool"
+         },
+         "topic": {
+          "type": "string",
+          "description": "The topic which the kafka client should work with"
+         },
+         "num_partitions": {
+          "type": "integer",
+          "description": "The number of partitions for the topic"
+         },
+         "replication_factor": {
+          "type": "integer",
+          "description": "The replication factor for the topic"
+         },
+         "produce_message_key": {
+          "type": "string",
+          "description": "The key to use when producing messages"
+         },
+         "produce_message_value": {
+          "type": "string",
+          "description": "The message content to use when producing messages"
+         },
+         "produce_message_headers": {
+          "type": "object",
+          "description": "The message headers to use when producing messages"
+         },
+         "consumer_timeout": {
+          "type": "integer",
+          "description": "The timeout in seconds for consuming messages.Defaults to 10 seconds"
+         }
+        },
+        "type": "object",
+        "required": [
+         "submitter",
+         "topic"
+        ]
+       },
+       "name": "describe_topic"
+      },
+      {
+       "description": "Get consumer lag (committed offset, end offset, lag) of a group per topic and partition",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "group": {
+          "type": "string",
+          "description": "Nombre del grupo de consumo"
+         },
+         "topic": {
+          "type": "string",
+          "description": "Si se indica"
+         }
+        },
+        "type": "object",
+        "required": [
+         "group"
+        ]
+       },
+       "name": "get_consumer_lag"
+      },
+      {
+       "description": "List consumer groups with their state, optionally filtered by topic",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "topic": {
+          "type": "string",
+          "description": "Si se indica"
+         }
+        },
+        "type": "object"
+       },
+       "name": "list_consumer_groups"
+      },
+      {
+       "description": "List all available topics",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "submitter": {
+          "type": "string",
+          "description": "The name of the thing calling this tool"
+         },
+         "topic": {
+          "type": "string",
+          "description": "The topic which the kafka client should work with"
+         },
+         "num_partitions": {
+          "type": "integer",
+          "description": "The number of partitions for the topic"
+         },
+         "replication_factor": {
+          "type": "integer",
+          "description": "The replication factor for the topic"
+         },
+         "produce_message_key": {
+          "type": "string",
+          "description": "The key to use when producing messages"
+         },
+         "produce_message_value": {
+          "type": "string",
+          "description": "The message content to use when producing messages"
+         },
+         "produce_message_headers": {
+          "type": "object",
+          "description": "The message headers to use when producing messages"
+         },
+         "consumer_timeout": {
+          "type": "integer",
+          "description": "The timeout in seconds for consuming messages.Defaults to 10 seconds"
+         }
+        },
+        "type": "object",
+        "required": [
+         "submitter",
+         "topic"
+        ]
+       },
+       "name": "list_topics"
+      },
+      {
+       "description": "Read messages of a topic partition from an offset without consumer group or offset commit",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "topic": {
+          "type": "string",
+          "description": "Topic a leer"
+         },
+         "partition": {
+          "type": "integer",
+          "description": "Partición a leer"
+         },
+         "offset": {
+          "type": "integer",
+          "description": "Offset de inicio"
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Cantidad máxima de mensajes (default 10"
+         }
+        },
+        "type": "object",
+        "required": [
+         "topic",
+         "partition",
+         "offset"
+        ]
+       },
+       "name": "read_messages"
+      },
+      {
+       "description": "Search messages by key and/or value content (contains / not contains) across partitions, bounded by time and result limits",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "topic": {
+          "type": "string",
+          "description": "Topic donde buscar"
+         },
+         "key": {
+          "type": "string",
+          "description": "Key exacta del mensaje"
+         },
+         "contains": {
+          "type": "string",
+          "description": "El value (texto o Avro como JSON) debe contener esta cadena (distingue mayúsculas)"
+         },
+         "not_contains": {
+          "type": "string",
+          "description": "El value no debe contener esta cadena (excluye mensajes nulos o no interpretables)"
+         },
+         "partitions": {
+          "items": {
+           "type": "integer"
+          },
+          "type": "array",
+          "description": "Particiones a recorrer (default todas)"
+         },
+         "start_offset": {
+          "type": "integer",
+          "description": "Offset desde el cual buscar en cada partición (default el inicio)"
+         },
+         "max_results": {
+          "type": "integer",
+          "description": "Máximo de resultados (default 100"
+         },
+         "timeout_seconds": {
+          "type": "integer",
+          "description": "Tiempo límite en segundos (limitado por --search-timeout)"
+         }
+        },
+        "type": "object",
+        "required": [
+         "topic"
+        ]
+       },
+       "name": "search_messages"
+      },
+      {
+       "description": "Wait until a message with the given key is published (to verify publication)",
+       "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+         "topic": {
+          "type": "string",
+          "description": "Topic a observar"
+         },
+         "key": {
+          "type": "string",
+          "description": "Key exacta que se espera"
+         },
+         "timeout_seconds": {
+          "type": "integer",
+          "description": "Segundos a esperar (limitado por --wait-max-timeout)"
+         },
+         "from_offset": {
+          "type": "integer",
+          "description": "Offset desde el cual mirar en cada partición (default: desde ahora)"
+         },
+         "since": {
+          "type": "string",
+          "description": "Timestamp RFC3339 desde el cual mirar (default: desde ahora)"
+         }
+        },
+        "type": "object",
+        "required": [
+         "topic",
+         "key"
+        ]
+       },
+       "name": "wait_for_message"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "SPEC4_002_plaintext_list_topics": [
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "list_topics",
+    "arguments": {
+     "submitter": "qa",
+     "topic": ""
+    }
+   },
+   "elapsed_s": 0.01,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Hey qa, Format the following details in a nice table format or in a json format\nAvailable Topics\n1 - Name: test-avro, Replication Factor: 1, Partitions: 1\n",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  }
+ ],
+ "SPEC4_001_tls_ok_list_topics": [
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "list_topics",
+    "arguments": {
+     "submitter": "qa",
+     "topic": ""
+    }
+   },
+   "elapsed_s": 0.06,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "Hey qa, Format the following details in a nice table format or in a json format\nAvailable Topics\n1 - Name: test-avro, Replication Factor: 1, Partitions: 1\n",
+       "type": "text"
+      }
+     ],
+     "isError": false
+    }
+   }
+  }
+ ],
+ "SPEC4_003_tls_untrusted": [
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "list_topics",
+    "arguments": {
+     "submitter": "qa",
+     "topic": ""
+    }
+   },
+   "elapsed_s": 0.01,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "handler returned an error: el certificado del broker no es confiable (revise --tls-ca-file): unable to dial: tls: failed to verify certificate: x509: certificate signed by unknown authority",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ],
+ "SPEC4_006_topic_inexistente": [
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "describe_topic",
+    "arguments": {
+     "topic": "topic-no-existe",
+     "submitter": "qa"
+    }
+   },
+   "elapsed_s": 0.01,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "handler returned an error: el topic \"topic-no-existe\" no existe",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ],
+ "SPEC4_007_broker_caido": [
+  {
+   "method": "tools/call",
+   "params": {
+    "name": "list_topics",
+    "arguments": {
+     "submitter": "qa",
+     "topic": ""
+    }
+   },
+   "elapsed_s": 0.0,
+   "response": {
+    "id": 2,
+    "jsonrpc": "2.0",
+    "result": {
+     "content": [
+      {
+       "text": "handler returned an error: unable to dial: dial tcp [::1]:9999: connectex: No connection could be made because the target machine actively refused it.",
+       "type": "text"
+      }
+     ],
+     "isError": true
+    }
+   }
+  }
+ ],
+ "SPEC4_002_flag_brokers_literal": null
+}

@@ -1,0 +1,70 @@
+=== RUN   TestRegisterToolsReadOnly
+--- PASS: TestRegisterToolsReadOnly (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka	0.223s
+=== RUN   TestDecodeAvroOK
+--- PASS: TestDecodeAvroOK (0.00s)
+=== RUN   TestDecodeRegistryDown
+--- PASS: TestDecodeRegistryDown (0.00s)
+=== RUN   TestDecodeUnknownSchemaID
+--- PASS: TestDecodeUnknownSchemaID (0.00s)
+=== RUN   TestDecodeRegistryNotConfigured
+--- PASS: TestDecodeRegistryNotConfigured (0.00s)
+=== RUN   TestDecodeNoMagicByteAndTombstone
+--- PASS: TestDecodeNoMagicByteAndTombstone (0.00s)
+=== RUN   TestResolverSingleFetchUnderConcurrency
+--- PASS: TestResolverSingleFetchUnderConcurrency (0.00s)
+=== RUN   TestResolverRejectsOversizeResponse
+--- PASS: TestResolverRejectsOversizeResponse (0.00s)
+=== RUN   TestIntegrationApicurio
+--- PASS: TestIntegrationApicurio (0.07s)
+=== RUN   TestParseBrokers
+=== RUN   TestParseBrokers/ssl
+=== RUN   TestParseBrokers/plaintext
+=== RUN   TestParseBrokers/sin_esquema
+=== RUN   TestParseBrokers/mezcla
+=== RUN   TestParseBrokers/esquema_desconocido
+=== RUN   TestParseBrokers/vacio
+=== RUN   TestParseBrokers/sin_host
+--- PASS: TestParseBrokers (0.00s)
+    --- PASS: TestParseBrokers/ssl (0.00s)
+    --- PASS: TestParseBrokers/plaintext (0.00s)
+    --- PASS: TestParseBrokers/sin_esquema (0.00s)
+    --- PASS: TestParseBrokers/mezcla (0.00s)
+    --- PASS: TestParseBrokers/esquema_desconocido (0.00s)
+    --- PASS: TestParseBrokers/vacio (0.00s)
+    --- PASS: TestParseBrokers/sin_host (0.00s)
+=== RUN   TestBuildTLSConfigInvalidCA
+--- PASS: TestBuildTLSConfigInvalidCA (0.00s)
+=== RUN   TestIntegrationTLSTrustedAndUntrusted
+--- PASS: TestIntegrationTLSTrustedAndUntrusted (0.21s)
+=== RUN   TestIntegrationListAndDescribe
+--- PASS: TestIntegrationListAndDescribe (0.01s)
+=== RUN   TestIntegrationConsumerLag
+--- PASS: TestIntegrationConsumerLag (0.12s)
+=== RUN   TestIntegrationConsumerLagGroupMissing
+--- PASS: TestIntegrationConsumerLagGroupMissing (0.36s)
+=== RUN   TestConsumerLagBrokerDown
+--- PASS: TestConsumerLagBrokerDown (0.00s)
+=== RUN   TestReadByOffset
+--- PASS: TestReadByOffset (0.14s)
+=== RUN   TestReadInvalidOffsetOrPartition
+--- PASS: TestReadInvalidOffsetOrPartition (5.13s)
+=== RUN   TestReadEmptyTopic
+--- PASS: TestReadEmptyTopic (5.09s)
+=== RUN   TestSearchByKey
+--- PASS: TestSearchByKey (0.17s)
+=== RUN   TestSearchContentFilters
+--- PASS: TestSearchContentFilters (5.16s)
+=== RUN   TestSearchFullAndLimit
+--- PASS: TestSearchFullAndLimit (5.55s)
+=== RUN   TestSearchCancellation
+--- PASS: TestSearchCancellation (5.17s)
+=== RUN   TestWaitForMessage
+--- PASS: TestWaitForMessage (9.97s)
+=== RUN   TestMatchContent
+--- PASS: TestMatchContent (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka/kafka	37.433s
+?   	github.com/kanapuli/mcp-kafka/tools/gencerts	[no test files]
+?   	github.com/kanapuli/mcp-kafka/tools/loadavro	[no test files]
