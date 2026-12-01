@@ -26,6 +26,10 @@ func registerTools(server toolRegistrar, h *KafkaHandler) error {
 		{"read_messages", "Read messages of a topic partition from an offset without consumer group or offset commit", h.ReadMessages},
 		{"search_messages", "Search messages by key and/or value content (contains / not contains) across partitions, bounded by time and result limits", h.SearchMessages},
 		{"wait_for_message", "Wait until a message with the given key is published (to verify publication)", h.WaitForMessage},
+		{"list_clusters", "List the cluster catalog (name, brokers, schema registry, CA, origin, verified). Use these names in the mandatory cluster parameter of the other tools", h.ListClusters},
+		{"add_cluster", "Add a cluster (Kafka + Schema Registry pair) to the local catalog. Does not accept credentials", h.AddCluster},
+		{"update_cluster", "Update brokers, schema registry or CA of a cluster; updating a company default creates an override", h.UpdateCluster},
+		{"remove_cluster", "Remove a user cluster, or restore a company default overridden by the user. Company defaults cannot be deleted", h.RemoveCluster},
 	}
 	for _, t := range tools {
 		if err := server.RegisterTool(t.name, t.description, t.handler); err != nil {
