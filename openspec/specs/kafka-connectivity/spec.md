@@ -6,20 +6,25 @@ Define cómo el servidor se conecta a Kafka (TLS y SASL) y qué herramientas exp
 ## Requirements
 
 ### Requirement: Conexión TLS y SASL
-El servidor SHALL conectarse por TLS cuando las direcciones de brokers usen el esquema `ssl://` y SHALL admitir autenticación SASL configurable, sin romper los flags de conexión actuales.
+El servidor SHALL conectarse a cada cluster usando los datos de su entrada del catálogo, por TLS cuando las direcciones usen el esquema `ssl://` (sin distinguir mayúsculas) y sin TLS con `plaintext://` o sin esquema; el catálogo no expone SASL.
 
 #### Scenario: Conexión TLS
-- **GIVEN** brokers indicados con `ssl://host:puerto`
-- **WHEN** el servidor se conecta
+- **GIVEN** un cluster del catálogo con brokers `SSL://host:puerto`
+- **WHEN** una tool se ejecuta contra ese cluster
 - **THEN** la conexión se establece cifrada y las tools responden
 
 #### Scenario: Conexión sin TLS con flags actuales
-- **WHEN** se usan los flags actuales de brokers y credenciales sin `ssl://`
-- **THEN** la conexión funciona como antes
+- **GIVEN** un cluster del catálogo con brokers `localhost:9092` o `plaintext://localhost:9092`
+- **WHEN** una tool se ejecuta contra ese cluster
+- **THEN** la conexión funciona sin cifrado
 
 #### Scenario: Certificado no confiable
-- **WHEN** el certificado del broker no es válido para el CA configurado
+- **WHEN** el certificado del broker no es válido para el CA del cluster
 - **THEN** se devuelve un error de conexión explícito
+
+#### Scenario: Flags de conexión retirados
+- **WHEN** el servidor se arranca con `--bootstrap-servers`, `--schema-registry-url` o `--tls-ca-file`
+- **THEN** el arranque falla indicando que esos flags fueron reemplazados por el catálogo de clusters
 
 ### Requirement: Servidor de solo lectura
 El servidor SHALL exponer únicamente tools de lectura. `create_topic`, `delete_topic`, `produce_message` y `consume_messages` SHALL NOT figurar en la lista de tools.
