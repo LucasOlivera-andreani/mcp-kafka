@@ -1,47 +1,36 @@
 package kafka
 
 import (
+	"context"
 	"fmt"
+	"sort"
 
-	"github.com/IBM/sarama"
 	"github.com/google/uuid"
+	"github.com/twmb/franz-go/pkg/kgo"
 )
 
 // Produce sends a message to the Kafka topic.
-func (c *Client) Produce(topic string, key []byte, message []byte, headers map[string]any) (string, error) {
+// Código conservado: la tool está deshabilitada (solo lectura).
+func (c *Client) Produce(ctx context.Context, topic string, key []byte, message []byte, headers map[string]any) (string, error) {
 	if key == nil {
 		key = []byte(uuid.New().String())
 	}
-	var (
-		msgHeaders   []sarama.RecordHeader
-		keyBytes     []byte
-		messageBytes []byte
-	)
-	for k, v := range headers {
-		// reset keyBytes and messageBytes
-		keyBytes = keyBytes[:0]
-		messageBytes = messageBytes[:0]
 
-		keyBytes = fmt.Appendf(keyBytes, "%s", k)
-		messageBytes = fmt.Appendf(messageBytes, "%v", v)
-
-		msgHeaders = append(msgHeaders, sarama.RecordHeader{
-			Key:   keyBytes,
-			Value: messageBytes,
-		})
+	names := make([]string, 0, len(headers))
+	for k := range headers {
+		names = append(names, k)
+	}
+	sort.Strings(names)
+	msgHeaders := make([]kgo.RecordHeader, 0, len(names))
+	for _, k := range names {
+		msgHeaders = append(msgHeaders, kgo.RecordHeader{Key: k, Value: fmt.Appendf(nil, "%v", headers[k])})
 	}
 
-	msg := &sarama.ProducerMessage{
-		Topic:   topic,
-		Value:   sarama.StringEncoder(message),
-		Key:     sarama.StringEncoder(key),
-		Headers: msgHeaders,
+	rec := &kgo.Record{Topic: topic, Key: key, Value: message, Headers: msgHeaders}
+	ctx, cancel := c.opCtx(ctx)
+	defer cancel()
+	if err := c.kgo.ProduceSync(ctx, rec).FirstErr(); err != nil {
+		return "", c.fail(err)
 	}
-
-	partition, offset, err := c.producer.SendMessage(msg)
-	if err != nil {
-		return "", err
-	}
-	responseMsg := fmt.Sprintf("message successfully produced to the Topic: %s, Partition: %d, Offset: %d", topic, partition, offset)
-	return responseMsg, nil
+	return fmt.Sprintf("message successfully produced to the Topic: %s, Partition: %d, Offset: %d", topic, rec.Partition, rec.Offset), nil
 }

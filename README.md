@@ -14,12 +14,14 @@ mcp-kafka provides a bridge between AI assistants and Apache Kafka, allowing the
 
 The mcp-kafka server provides the following Kafka operations:
 
-- **Create Topic**: Create a new Kafka topic with configurable partitions and replication factor
-- **List Topics**: Get a list of all available Kafka topics in the cluster
-- **Delete Topic**: Remove an existing Kafka topic
-- **Describe Topic**: Get detailed information about a specific topic, including partition details
-- **Produce Message**: Send messages to a Kafka topic with support for message keys and headers
-- **Consume Messages**: Read messages from a Kafka topic with configurable timeout
+El servidor es de **solo lectura** y usa franz-go.
+
+- **List Topics**: lista los topics del cluster
+- **Describe Topic**: detalle de un topic, con sus particiones
+
+Las tools de escritura (create/delete topic, produce) permanecen implementadas pero deshabilitadas (no se registran).
+
+**BREAKING:** `consume_messages` ya no se expone; la lectura sin commit de offsets llega con `read_messages`/`search_messages`.
 
 ## Installation
 
@@ -102,10 +104,15 @@ The following flags should be used to configure the Kafka client:
 --consumer-group-id=mcp-kafka-consumer-group
 --username='your_sasl_username'
 --password='your_sasl_password'
+--sasl-mechanism=PLAIN            # PLAIN | SCRAM-SHA-256 | SCRAM-SHA-512
+--tls-ca-file=/ruta/ca.pem        # CA adicional para TLS
+--request-timeout=10s
 
 ```
 
-NOTE: Currently, SASL_PLAINTEXT is supported along with PLAINTEXT authentication. SASL_SSL is not supported.
+TLS se activa con el esquema `ssl://` en los brokers (`--bootstrap-servers=ssl://host:9093`); sin esquema o con `plaintext://` no se usa TLS. No se pueden mezclar esquemas. El certificado del broker siempre se verifica.
+
+Entorno local de prueba con TLS: `go run ./tools/gencerts` genera `certs/` y `docker compose up -d broker` expone `ssl://localhost:9093`.
 
 ## Contributing
 
