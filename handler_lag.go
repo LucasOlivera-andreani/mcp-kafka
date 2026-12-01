@@ -11,11 +11,13 @@ import (
 
 // ListGroupsRequest es la entrada de list_consumer_groups.
 type ListGroupsRequest struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Topic string `json:"topic" jsonschema:"optional,description=Si se indica, solo lista los grupos que consumen este topic"`
 }
 
 // LagRequest es la entrada de get_consumer_lag.
 type LagRequest struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Group string `json:"group" jsonschema:"required,description=Nombre del grupo de consumo"`
 	Topic string `json:"topic" jsonschema:"optional,description=Si se indica, limita el lag a este topic"`
 }
@@ -26,8 +28,12 @@ func (k *KafkaHandler) ListConsumerGroups(ctx context.Context, req ListGroupsReq
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	groups, err := k.Client.ListConsumerGroups(ctx, req.Topic)
-	k.logInvocation("list_consumer_groups", req.Topic, start, err, "result_count", len(groups))
+	c, err := k.Pool.Get(ctx, req.Cluster)
+	if err != nil {
+		return nil, err
+	}
+	groups, err := c.ListConsumerGroups(ctx, req.Topic)
+	k.logInvocation("list_consumer_groups", req.Cluster, req.Topic, start, err, "result_count", len(groups))
 	if err != nil {
 		return nil, err
 	}
@@ -48,8 +54,12 @@ func (k *KafkaHandler) GetConsumerLag(ctx context.Context, req LagRequest) (*mcp
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	lag, err := k.Client.ConsumerLag(ctx, req.Group, req.Topic)
-	k.logInvocation("get_consumer_lag", req.Topic, start, err, "group", req.Group)
+	c, err := k.Pool.Get(ctx, req.Cluster)
+	if err != nil {
+		return nil, err
+	}
+	lag, err := c.ConsumerLag(ctx, req.Group, req.Topic)
+	k.logInvocation("get_consumer_lag", req.Cluster, req.Topic, start, err, "group", req.Group)
 	if err != nil {
 		return nil, err
 	}
