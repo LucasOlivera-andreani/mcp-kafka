@@ -1,14 +1,12 @@
 package main
 
 import (
-	"context"
 	"flag"
 	"fmt"
 	"os"
-	"strings"
 	"time"
 
-	kafka "github.com/kanapuli/mcp-kafka/kafka"
+	"github.com/kanapuli/mcp-kafka/catalog"
 	mcp_golang "github.com/metoro-io/mcp-golang"
 	"github.com/metoro-io/mcp-golang/transport/stdio"
 	"go.uber.org/zap"
@@ -19,6 +17,7 @@ var version string
 
 // Request represents the MCP related request information
 type Request struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Submitter             string         `json:"submitter" jsonschema:"required,description=The name of the thing calling this tool"`
 	Topic                 string         `json:"topic" jsonschema:"required,description=The topic which the kafka client should work with"`
 	NumPartitions         int32          `json:"num_partitions" jsonschema:"optional,description=The number of partitions for the topic"`
@@ -41,47 +40,34 @@ func main() {
 
 	done := make(chan struct{})
 
-	bootstrapServersFlag := flag.String("bootstrap-servers", "localhost:9092", "Comma-separated list of Kafka bootstrap servers. Use the ssl:// scheme (ssl://host:9093) to enable TLS")
 	consumerGroupID := flag.String("consumer-group-id", "mcp-kafka-consumer-group", "Consumer group ID")
-	username := flag.String("username", "", "Kafka SASL username")
-	password := flag.String("password", "", "Kafka SASL password")
-	saslMechanism := flag.String("sasl-mechanism", "PLAIN", "SASL mechanism: PLAIN, SCRAM-SHA-256 or SCRAM-SHA-512")
-	tlsCAFile := flag.String("tls-ca-file", "", "PEM file with an extra CA to verify the brokers certificate (TLS)")
 	requestTimeout := flag.Duration("request-timeout", 10*time.Second, "Maximum duration of a Kafka admin request")
-	schemaRegistryURL := flag.String("schema-registry-url", "", "Base URL of the Confluent-compatible API of Apicurio Registry (e.g. http://host:8081/apis/ccompat/v7). Empty disables Avro decoding")
 	searchTimeout := flag.Duration("search-timeout", 30*time.Second, "Maximum duration of a message read or search")
 	waitMaxTimeout := flag.Duration("wait-max-timeout", 60*time.Second, "Maximum timeout accepted by wait_for_message")
+	clustersFile := flag.String("clusters-file", "", "JSON file with the user cluster catalog (overrides and extra clusters). Defaults to <user config dir>/mcp-kafka/clusters.json. Connections are defined in the cluster catalog, not by flags")
 	flag.Parse()
 
-	bootstrapServers := strings.Split(*bootstrapServersFlag, ",")
-
-	kafkaClient, err := kafka.NewClient(
-		kafka.WithBootstrapServers(bootstrapServers),
-		kafka.WithConsumerGroupID(*consumerGroupID),
-		kafka.WithUsername(*username),
-		kafka.WithPassword(*password),
-		kafka.WithSASLMechanism(*saslMechanism),
-		kafka.WithTLSCAFile(*tlsCAFile),
-		kafka.WithRequestTimeout(*requestTimeout),
-		kafka.WithSchemaRegistryURL(*schemaRegistryURL),
-		kafka.WithSearchTimeout(*searchTimeout),
-		kafka.WithWaitMaxTimeout(*waitMaxTimeout),
-		kafka.WithLogger(logger),
-	)
-	if err != nil {
-		logger.Errorf("error creating kafka client: %v", err)
-		os.Exit(1)
+	catalogPath := *clustersFile
+	if catalogPath == "" {
+		catalogPath, err = catalog.DefaultPath()
+		if err != nil {
+			logger.Errorf("%v", err)
+			os.Exit(1)
+		}
 	}
-	defer kafkaClient.Close()
-
-	// El arranque no falla si el cluster no responde: se informa y las tools devuelven el error.
-	if err := kafkaClient.Ping(context.Background()); err != nil {
-		logger.Warnf("kafka cluster not reachable at startup: %v", err)
-	}
+	registry := catalog.New(catalogPath, logger)
+	pool := NewClientPool(registry, clientSettings{
+		ConsumerGroupID: *consumerGroupID,
+		RequestTimeout:  *requestTimeout,
+		SearchTimeout:   *searchTimeout,
+		WaitMaxTimeout:  *waitMaxTimeout,
+	}, logger)
+	defer pool.Close()
 
 	kafkaHandler := &KafkaHandler{
-		Client: kafkaClient,
-		Logger: logger,
+		Pool:     pool,
+		Registry: registry,
+		Logger:   logger,
 	}
 	server := mcp_golang.NewServer(stdio.NewStdioServerTransport(), mcp_golang.WithName("kafka"))
 

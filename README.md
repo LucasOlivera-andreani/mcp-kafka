@@ -16,6 +16,7 @@ The mcp-kafka server provides the following Kafka operations:
 
 El servidor es de **solo lectura** y usa franz-go.
 
+- **Cluster catalog**: `list_clusters`, `add_cluster`, `update_cluster`, `remove_cluster` (ver más abajo)
 - **List Topics**: lista los topics del cluster
 - **Describe Topic**: detalle de un topic, con sus particiones
 - **List Consumer Groups** (`list_consumer_groups`): grupos de consumo con su estado; parámetro opcional `topic` para filtrar por topic consumido
@@ -30,12 +31,22 @@ Las tools de escritura (create/delete topic, produce) permanecen implementadas p
 
 **BREAKING:** `consume_messages` ya no se expone; la lectura sin commit de offsets llega con `read_messages`/`search_messages`.
 
+## Catálogo de clusters
+
+Cada cluster es un par Kafka + Apicurio con nombre. **Todas las tools de Kafka exigen el parámetro `cluster`** (sin default implícito): el agente siempre declara contra qué cluster opera. Si falta o no existe, el error lista los clusters disponibles.
+
+Defaults de la compañía (embebidos): `test`, `qa`, `prod-aks`, `prod-cce`. Los hosts de `qa`, `prod-aks` y `prod-cce` están **sin verificar** (`verified: false` en `list_clusters`); confirmalos con `update_cluster`. Un default puede sobrescribirse pero no borrarse: `remove_cluster` sobre un override restaura el valor original.
+
+Tools de gestión: `list_clusters`, `add_cluster`, `update_cluster`, `remove_cluster`. No aceptan credenciales (SASL queda fuera del catálogo). Los cambios se persisten en `--clusters-file` (default `<dir de config del usuario>/mcp-kafka/clusters.json`) con escritura atómica.
+
+**BREAKING:** se eliminan los flags `--bootstrap-servers`, `--schema-registry-url`, `--tls-ca-file`, `--username`, `--password` y `--sasl-mechanism`; usar el catálogo. Un flag desconocido hace fallar el arranque.
+
 ## Installation
 
 ### Prerequisites
 
 - Go 1.24 or higher
-- A running Kafka cluster (default connection: localhost:9092)
+- Acceso de red a algún cluster del catálogo
 
 ### Building from Source
 
@@ -65,20 +76,14 @@ To use mcp-kafka with Claude Desktop:
 
 3. Please follow this [Claude Desktop Tool Installation Guide](https://modelcontextprotocol.io/quickstart/user) to install the tool.
 
-The JSON to be added to the claude_desktop_config.json file is as follows,
-Use the right username and password for SASL login. Leave them empty for PLAINTEXT authentication.
+The JSON to be added to the claude_desktop_config.json file is as follows (la conexión vive en el catálogo, no en args):
 
 ```json
 {
   "mcpServers": {
     "kafka": {
-	    "command": "/Your-mcp-kafka-executable-path/mcp-kafka-darwin-arm64",
-      "args": [
-          "--bootstrap-servers=localhost:9092",
-          "--consumer-group-id=mcp-kafka-consumer-group",
-          "--username=",
-          "--password="
-        ],
+      "command": "/Your-mcp-kafka-executable-path/mcp-kafka",
+      "args": [],
       "env": {}
     }
   }
@@ -104,29 +109,21 @@ These parameters will be automatically derived from your Natural language messag
 
 ### CLI flags for the mcp-kafka tool
 
-The following flags should be used to configure the Kafka client:
-
 ```
---bootstrap-servers=localhost:9092
 --consumer-group-id=mcp-kafka-consumer-group
---username='your_sasl_username'
---password='your_sasl_password'
---sasl-mechanism=PLAIN            # PLAIN | SCRAM-SHA-256 | SCRAM-SHA-512
---tls-ca-file=/ruta/ca.pem        # CA adicional para TLS
+--clusters-file=/ruta/clusters.json   # opcional; overrides y clusters propios
 --request-timeout=10s
 --search-timeout=30s
 --wait-max-timeout=60s
---schema-registry-url=http://localhost:8081/apis/ccompat/v7   # Apicurio (API compatible con Confluent), sin autenticación
-
 ```
 
-TLS se activa con el esquema `ssl://` en los brokers (`--bootstrap-servers=ssl://host:9093`); sin esquema o con `plaintext://` no se usa TLS. No se pueden mezclar esquemas. El certificado del broker siempre se verifica.
+TLS se activa con el esquema `ssl://` en `bootstrap_servers` del cluster (ej. `SSL://host:443`); sin esquema o con `plaintext://` no se usa TLS. No se pueden mezclar esquemas. El certificado del broker siempre se verifica; para una CA propia usar `tls_ca_file`.
 
-Entorno local de prueba con TLS: `go run ./tools/gencerts` genera `certs/` y `docker compose up -d broker` expone `ssl://localhost:9093`.
+Entorno local de prueba con TLS: `go run ./tools/gencerts` genera `certs/` y `docker compose up -d broker` expone `ssl://localhost:9093`; agregarlo con `add_cluster`.
 
 ### Avro con Apicurio Registry
 
-Los values con formato Confluent (byte `0x00` + id de schema de 4 bytes) se decodifican a JSON consultando el registry. `--schema-registry-url` es la base de la API ccompat: con Apicurio 3 es `http://host:PUERTO/apis/ccompat/v7` (Apicurio 2.x usa `v6`). El registry se consulta sin credenciales; los schemas se cachean por id en memoria. Si el registry falla o el id no existe, el mensaje se devuelve sin decodificar junto con el error. Sin URL configurada los values Avro se devuelven sin decodificar y con una advertencia. Las respuestas del registry tienen tope de 1 MiB y timeout de 10 s.
+Los values con formato Confluent (byte `0x00` + id de schema de 4 bytes) se decodifican a JSON consultando el registry. `schema_registry_url` (del cluster) es la base de la API ccompat: con Apicurio 3 es `http://host:PUERTO/apis/ccompat/v7` (Apicurio 2.x usa `v6`). El registry se consulta sin credenciales; los schemas se cachean por id en memoria. Si el registry falla o el id no existe, el mensaje se devuelve sin decodificar junto con el error. Sin URL de registry válida los values Avro se devuelven sin decodificar y con una advertencia. Las respuestas del registry tienen tope de 1 MiB y timeout de 10 s.
 
 Para probar localmente: `docker compose up -d apicurio broker` y `go run ./tools/loadavro` (registra un schema y publica 5 mensajes Avro en `test-avro`).
 

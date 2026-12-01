@@ -12,6 +12,7 @@ import (
 
 // ReadMessagesRequest es la entrada de read_messages.
 type ReadMessagesRequest struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Topic     string `json:"topic" jsonschema:"required,description=Topic a leer"`
 	Partition int32  `json:"partition" jsonschema:"required,description=Partición a leer"`
 	Offset    int64  `json:"offset" jsonschema:"required,description=Offset de inicio"`
@@ -20,6 +21,7 @@ type ReadMessagesRequest struct {
 
 // SearchMessagesRequest es la entrada de search_messages.
 type SearchMessagesRequest struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Topic       string  `json:"topic" jsonschema:"required,description=Topic donde buscar"`
 	Key         *string `json:"key" jsonschema:"optional,description=Key exacta del mensaje"`
 	Contains    string  `json:"contains" jsonschema:"optional,description=El value (texto o Avro como JSON) debe contener esta cadena (distingue mayúsculas)"`
@@ -32,6 +34,7 @@ type SearchMessagesRequest struct {
 
 // WaitForMessageRequest es la entrada de wait_for_message.
 type WaitForMessageRequest struct {
+	Cluster string `json:"cluster" jsonschema:"required,description=Nombre del cluster del catálogo (ver list_clusters)"`
 	Topic       string `json:"topic" jsonschema:"required,description=Topic a observar"`
 	Key         string `json:"key" jsonschema:"required,description=Key exacta que se espera"`
 	TimeoutSecs int    `json:"timeout_seconds" jsonschema:"optional,description=Segundos a esperar (limitado por --wait-max-timeout)"`
@@ -57,12 +60,16 @@ func (k *KafkaHandler) ReadMessages(ctx context.Context, req ReadMessagesRequest
 	if limit <= 0 {
 		limit = 10
 	}
-	res, err := k.Client.ReadMessages(ctx, req.Topic, req.Partition, req.Offset, limit)
+	c, err := k.Pool.Get(ctx, req.Cluster)
+	if err != nil {
+		return nil, err
+	}
+	res, err := c.ReadMessages(ctx, req.Topic, req.Partition, req.Offset, limit)
 	count := 0
 	if res != nil {
 		count = res.Count
 	}
-	k.logInvocation("read_messages", req.Topic, start, err, "result_count", count)
+	k.logInvocation("read_messages", req.Cluster, req.Topic, start, err, "result_count", count)
 	if err != nil {
 		return nil, err
 	}
@@ -75,7 +82,11 @@ func (k *KafkaHandler) SearchMessages(ctx context.Context, req SearchMessagesReq
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	res, err := k.Client.SearchMessages(ctx, kafka.SearchParams{
+	c, err := k.Pool.Get(ctx, req.Cluster)
+	if err != nil {
+		return nil, err
+	}
+	res, err := c.SearchMessages(ctx, kafka.SearchParams{
 		Topic: req.Topic, Key: req.Key, Contains: req.Contains, NotContains: req.NotContains,
 		Partitions: req.Partitions, StartOffset: req.StartOffset, MaxResults: req.MaxResults,
 		Timeout: time.Duration(req.TimeoutSecs) * time.Second,
@@ -84,7 +95,7 @@ func (k *KafkaHandler) SearchMessages(ctx context.Context, req SearchMessagesReq
 	if res != nil {
 		count = res.Count
 	}
-	k.logInvocation("search_messages", req.Topic, start, err, "result_count", count)
+	k.logInvocation("search_messages", req.Cluster, req.Topic, start, err, "result_count", count)
 	if err != nil {
 		return nil, err
 	}
@@ -105,12 +116,16 @@ func (k *KafkaHandler) WaitForMessage(ctx context.Context, req WaitForMessageReq
 		}
 		since = &t
 	}
-	res, err := k.Client.WaitForMessage(ctx, req.Topic, req.Key, time.Duration(req.TimeoutSecs)*time.Second, req.FromOffset, since)
+	c, err := k.Pool.Get(ctx, req.Cluster)
+	if err != nil {
+		return nil, err
+	}
+	res, err := c.WaitForMessage(ctx, req.Topic, req.Key, time.Duration(req.TimeoutSecs)*time.Second, req.FromOffset, since)
 	found := false
 	if res != nil {
 		found = res.Found
 	}
-	k.logInvocation("wait_for_message", req.Topic, start, err, "found", found)
+	k.logInvocation("wait_for_message", req.Cluster, req.Topic, start, err, "found", found)
 	if err != nil {
 		return nil, err
 	}

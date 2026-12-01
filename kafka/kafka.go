@@ -144,7 +144,7 @@ func (c *Client) fail(err error) error {
 	isCert := errors.As(err, &unknownAuth) || errors.As(err, &certInvalid) ||
 		errors.As(err, &hostErr) || strings.Contains(err.Error(), "x509:")
 	if isCert {
-		err = fmt.Errorf("el certificado del broker no es confiable (revise --tls-ca-file): %w", err)
+		err = fmt.Errorf("el certificado del broker no es confiable (revise tls_ca_file del cluster en el catálogo): %w", err)
 	}
 	var netErr net.Error
 	if isCert || errors.Is(err, context.DeadlineExceeded) || errors.As(err, &netErr) ||

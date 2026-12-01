@@ -1,0 +1,110 @@
+{
+ "ES_SPEC1_001": {
+  "pass": true,
+  "detail": "[\n  {\n    \"name\": \"test\",\n    \"bootstrap_servers\": \"SSL://cluster-kafka-bootstrap-amq-streams-test.apps.ocptest.andreani.com.ar:443\",\n    \"schema_registry_url\": \"http://apicurioregistry.apps.ocptest.andreani.com.ar/apis/ccompat/v6\",\n    \"origin\": \"default\",\n    \"verified\": true\n  },\n  {\n    \"name\": \"qa\",\n    \"bootstrap_servers\": \"SSL://cluster-kafka-bootstrap-amq-streams-qa.apps.ocpqa.andreani.com.ar:443\",\n    \"schema_registry_url\": \"https://apicurioregistry.apps.ocpqa.andreani.com.ar/apis/ccompat/v7\",\n    \"origin\": \"default\",\n    \"verified\": false\n  },\n  {\n    \"name\": \"prod-aks\",\n    \"bootstr"
+ },
+ "ES_SPEC1_002": {
+  "pass": true,
+  "detail": "{\"test\": true, \"qa\": false, \"prod-aks\": false, \"prod-cce\": false}"
+ },
+ "ES_SPEC1_006": {
+  "pass": true,
+  "detail": "stderr sin catalog.client.created: True"
+ },
+ "ES_SPEC1_003": {
+  "pass": true,
+  "detail": "handler returned an error: cluster es obligatorio; clusters disponibles: test, qa, prod-aks, prod-cce"
+ },
+ "ES_SPEC1_004": {
+  "pass": true,
+  "detail": "handler returned an error: cluster \"x\" no existe; clusters disponibles: test, qa, prod-aks, prod-cce"
+ },
+ "ES_SPEC1_005": {
+  "pass": true,
+  "detail": "{\n  \"messages\": [\n    {\n      \"topic\": \"test-avro\",\n      \"partition\": 0,\n      \"offset\": 0,\n      \"timestamp\": \"2026-12-01T17:09:47.898-03:00\",\n      \"key\": \"order-0\",\n      \"value_format\": \"avro\",\n      \"value\": \"{\\\"amount\\\":0,\\\"id\\\":\\\"order-0\\\"}\",\n      \"schema_id\": 1\n    },\n    {\n      \"topic\": \"test-avro\",\n      \"partition\": 0,\n      \"offset\": 1,\n      \"timestamp\": \"2026-12-01T17:09:47.933-03:00\",\n      \"key\": \"order-1\",\n      \"value_format\": \"avro\",\n      \"value\": \"{\\\"amount\\\":10.5,\\\"id\\\":\\\"order-1\\\"}\",\n      \"schema_id\": 1\n    }\n  ],\n  \"count\": 2,\n  \"no_results\": false,\n  \"truncated\": t"
+ },
+ "ES_SPEC1_007": {
+  "pass": true,
+  "detail": "clientes creados=1 errores=0"
+ },
+ "ES_SPEC1_008": {
+  "pass": true,
+  "detail": "caido error en 0.0s: handler returned an error: unable to dial: dial tcp [::1]:9999: connectex: No connection could be made because the target machine actively refused it."
+ },
+ "ES_SPEC1_019": {
+  "pass": true,
+  "detail": "C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-mdfakfyg\\clusters.json"
+ },
+ "ES_SPEC1_021": {
+  "pass": true,
+  "detail": "json válido=True tmp=[]"
+ },
+ "ES_SPEC1_009": {
+  "pass": true,
+  "detail": "[\n  {\n    \"name\": \"test\",\n    \"bootstrap_servers\": \"SSL://cluster-kafka-bootstrap-amq-streams-test.apps.ocptest.andreani.com.ar:443\",\n    \"schema_registry_url\": \"http://apicurioregistry.apps.ocptest.andreani.com.ar/apis/ccompat/v6\",\n    \"origin\": \"default\",\n    \"verified\": true\n  },\n  {\n    \"name\": "
+ },
+ "ES_SPEC1_010": {
+  "pass": true,
+  "detail": "alta=True consulta=True persiste=True"
+ },
+ "ES_SPEC1_011": {
+  "pass": true,
+  "detail": "handler returned an error: el cluster \"test\" ya existe; use update_cluster"
+ },
+ "ES_SPEC1_012": {
+  "pass": true,
+  "detail": "[\"handler returned an error: nombre \\\"\\\" inválido: use minúsculas, números y guiones\", \"handler returned an error: nombre \\\"Mal Nombre!\\\" inválido: use minúsculas, número\", \"handler returned an error: bootstrap_servers inválido: no se pueden mezclar brok\", \"handler returned an error: schema_registry_url \\\"ftp://x\\\" inválida: debe ser una \"]"
+ },
+ "ES_SPEC1_013": {
+  "pass": true,
+  "detail": "antes=True después=False handler returned an error: unable to dial: dial tcp [::1]:9999: connectex: No connection could be made because the target machine actively refused it."
+ },
+ "ES_SPEC1_015": {
+  "pass": true,
+  "detail": "handler returned an error: el cluster \"no-existe\" no existe; use add_cluster"
+ },
+ "ES_SPEC1_016": {
+  "pass": true,
+  "detail": "handler returned an error: cluster \"local\" no existe; clusters disponibles: test, qa, prod-aks, prod-cce"
+ },
+ "ES_SPEC1_014": {
+  "pass": true,
+  "detail": "{\"name\": \"qa\", \"bootstrap_servers\": \"PLAINTEXT://localhost:9092\", \"schema_registry_url\": \"https://apicurioregistry.apps.ocpqa.andreani.com.ar/apis/ccompat/v7\", \"origin\": \"override\", \"verified\": true}"
+ },
+ "ES_SPEC1_017": {
+  "pass": true,
+  "detail": "{\"name\": \"qa\", \"bootstrap_servers\": \"SSL://cluster-kafka-bootstrap-amq-streams-qa.apps.ocpqa.andreani.com.ar:443\", \"schema_registry_url\": \"https://apicurioregistry.apps.ocpqa.andreani.com.ar/apis/ccompat/v7\", \"origin\": \"default\", \"verified\": false}"
+ },
+ "ES_SPEC1_018": {
+  "pass": true,
+  "detail": "handler returned an error: \"test\" es un cluster de la compañía y no se puede eliminar"
+ },
+ "ES_SPEC1_020": {
+  "pass": true,
+  "detail": "handler returned an error: el catálogo \"C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-lr_y00q_\\clusters.json\" no es un JSON válido: invalid character 'n' looking for beginning of object key string"
+ },
+ "ES_SPEC1_022": {
+  "pass": true,
+  "detail": "3 registros catalog.changed"
+ },
+ "ES_SPEC1_023": {
+  "pass": true,
+  "detail": "{\"id\": 3, \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"failed to unmarshal arguments: el cat\\u00e1logo no admite credenciales (\\\"username\\\"); no se guard\\u00f3 nada\", \"type\": \"text\"}], \"isError\": true}}"
+ },
+ "ES_SPEC2_001": {
+  "pass": true,
+  "detail": "Hey , Format the following details in a nice table format or in a json format\nAvailable Topics\n1 - Name: test-avro, Replication Factor: 1, Partitions: 1\n"
+ },
+ "ES_SPEC2_002": {
+  "pass": true,
+  "detail": "Hey , Format the following details in a nice table format or in a json format\nAvailable Topics\n1 - Name: test-avro, Replication Factor: 1, Partitions: 1\n"
+ },
+ "ES_SPEC2_003": {
+  "pass": true,
+  "detail": "handler returned an error: el certificado del broker no es confiable (revise tls_ca_file del cluster en el catálogo): unable to dial: tls: failed to verify certificate: x509: certificate signed by unknown authority"
+ },
+ "ES_SPEC2_004": {
+  "pass": true,
+  "detail": "[[\"--bootstrap-servers=localhost:9092\", 2, true], [\"--schema-registry-url=http://x\", 2, true], [\"--tls-ca-file=x.pem\", 2, true]]"
+ }
+}

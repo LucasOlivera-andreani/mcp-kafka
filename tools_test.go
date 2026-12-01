@@ -41,7 +41,7 @@ func TestRegisterToolsReadOnly(t *testing.T) {
 			t.Errorf("la tool %s no debe estar registrada", banned)
 		}
 	}
-	for _, want := range []string{"list_topics", "describe_topic", "list_consumer_groups", "get_consumer_lag", "read_messages", "search_messages", "wait_for_message"} {
+	for _, want := range []string{"list_topics", "describe_topic", "list_consumer_groups", "get_consumer_lag", "read_messages", "search_messages", "wait_for_message", "list_clusters", "add_cluster", "update_cluster", "remove_cluster"} {
 		if !got[want] {
 			t.Errorf("falta la tool %s", want)
 		}
