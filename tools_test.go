@@ -1,6 +1,24 @@
 package main
 
-import "testing"
+import (
+	"strings"
+	"testing"
+
+	"github.com/kanapuli/mcp-kafka/kafka"
+)
+
+func TestFormatTopicListNumbering(t *testing.T) {
+	three := formatTopicList("qa", []kafka.TopicSummary{{Name: "a"}, {Name: "b"}, {Name: "c"}})
+	for _, want := range []string{"1 - Name: a", "2 - Name: b", "3 - Name: c"} {
+		if !strings.Contains(three, want) {
+			t.Errorf("falta %q en %q", want, three)
+		}
+	}
+	one := formatTopicList("qa", []kafka.TopicSummary{{Name: "solo"}})
+	if !strings.Contains(one, "1 - Name: solo") || strings.Contains(one, "2 - ") {
+		t.Errorf("numeración inesperada: %q", one)
+	}
+}
 
 type fakeRegistrar struct{ names []string }
 

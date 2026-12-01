@@ -61,13 +61,16 @@ func (k *KafkaHandler) ListTopics(ctx context.Context, req Request) (*mcp_golang
 		return nil, err
 	}
 
-	response := fmt.Sprintf("Hey %s, Format the following details in a nice table format or in a json format\n", req.Submitter)
+	return mcp_golang.NewToolResponse(mcp_golang.NewTextContent(formatTopicList(req.Submitter, topics))), nil
+}
+
+func formatTopicList(submitter string, topics []kafka.TopicSummary) string {
+	response := fmt.Sprintf("Hey %s, Format the following details in a nice table format or in a json format\n", submitter)
 	response += "Available Topics\n"
 	for i, t := range topics {
 		response += fmt.Sprintf("%d - Name: %s, Replication Factor: %d, Partitions: %d\n", i+1, t.Name, t.ReplicationFactor, t.NumPartitions)
 	}
-
-	return mcp_golang.NewToolResponse(mcp_golang.NewTextContent(response)), nil
+	return response
 }
 
 // DescribeTopic describes the specified topic
