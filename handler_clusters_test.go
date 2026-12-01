@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -18,6 +19,20 @@ func newTestHandler(t *testing.T) *KafkaHandler {
 	pool := NewClientPool(reg, clientSettings{ConsumerGroupID: "g", RequestTimeout: time.Second, SearchTimeout: time.Second, WaitMaxTimeout: time.Second}, logger)
 	t.Cleanup(pool.Close)
 	return &KafkaHandler{Pool: pool, Registry: reg, Logger: logger}
+}
+
+func TestClusterRequestsRejectCredentials(t *testing.T) { // QA-01 / ES_SPEC1_023
+	var a AddClusterRequest
+	if err := json.Unmarshal([]byte(`{"name":"x","bootstrap_servers":"localhost:9092","username":"u","password":"p"}`), &a); err == nil {
+		t.Error("add_cluster debía rechazar credenciales")
+	}
+	var u UpdateClusterRequest
+	if err := json.Unmarshal([]byte(`{"name":"x","password":"p"}`), &u); err == nil {
+		t.Error("update_cluster debía rechazar credenciales")
+	}
+	if err := json.Unmarshal([]byte(`{"name":"x","bootstrap_servers":"localhost:9092"}`), &a); err != nil {
+		t.Errorf("sin credenciales debe parsear: %v", err)
+	}
 }
 
 func TestClusterToolsLifecycle(t *testing.T) {

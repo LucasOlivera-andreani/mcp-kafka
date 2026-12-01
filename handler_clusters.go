@@ -28,6 +28,36 @@ type UpdateClusterRequest struct {
 	TLSCAFile         string `json:"tls_ca_file,omitempty" jsonschema:"description=Nuevo CA PEM (vacío conserva el actual)"`
 }
 
+// rejectCredentials falla si los argumentos traen credenciales: el catálogo nunca las guarda.
+func rejectCredentials(data []byte) error {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	for _, k := range []string{"username", "password", "sasl_mechanism"} {
+		if _, ok := raw[k]; ok {
+			return fmt.Errorf("el catálogo no admite credenciales (%q); no se guardó nada", k)
+		}
+	}
+	return nil
+}
+
+func (r *AddClusterRequest) UnmarshalJSON(data []byte) error {
+	if err := rejectCredentials(data); err != nil {
+		return err
+	}
+	type plain AddClusterRequest
+	return json.Unmarshal(data, (*plain)(r))
+}
+
+func (r *UpdateClusterRequest) UnmarshalJSON(data []byte) error {
+	if err := rejectCredentials(data); err != nil {
+		return err
+	}
+	type plain UpdateClusterRequest
+	return json.Unmarshal(data, (*plain)(r))
+}
+
 type RemoveClusterRequest struct {
 	Name string `json:"name" jsonschema:"required,description=Nombre del cluster a eliminar (un default solo restaura su valor original)"`
 }
