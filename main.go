@@ -49,6 +49,8 @@ func main() {
 	tlsCAFile := flag.String("tls-ca-file", "", "PEM file with an extra CA to verify the brokers certificate (TLS)")
 	requestTimeout := flag.Duration("request-timeout", 10*time.Second, "Maximum duration of a Kafka admin request")
 	schemaRegistryURL := flag.String("schema-registry-url", "", "Base URL of the Confluent-compatible API of Apicurio Registry (e.g. http://host:8081/apis/ccompat/v7). Empty disables Avro decoding")
+	searchTimeout := flag.Duration("search-timeout", 30*time.Second, "Maximum duration of a message read or search")
+	waitMaxTimeout := flag.Duration("wait-max-timeout", 60*time.Second, "Maximum timeout accepted by wait_for_message")
 	flag.Parse()
 
 	bootstrapServers := strings.Split(*bootstrapServersFlag, ",")
@@ -62,6 +64,8 @@ func main() {
 		kafka.WithTLSCAFile(*tlsCAFile),
 		kafka.WithRequestTimeout(*requestTimeout),
 		kafka.WithSchemaRegistryURL(*schemaRegistryURL),
+		kafka.WithSearchTimeout(*searchTimeout),
+		kafka.WithWaitMaxTimeout(*waitMaxTimeout),
 		kafka.WithLogger(logger),
 	)
 	if err != nil {

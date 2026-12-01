@@ -23,6 +23,9 @@ func registerTools(server toolRegistrar, h *KafkaHandler) error {
 		{"describe_topic", "Describe a kafka topic", h.DescribeTopic},
 		{"list_consumer_groups", "List consumer groups with their state, optionally filtered by topic", h.ListConsumerGroups},
 		{"get_consumer_lag", "Get consumer lag (committed offset, end offset, lag) of a group per topic and partition", h.GetConsumerLag},
+		{"read_messages", "Read messages of a topic partition from an offset without consumer group or offset commit", h.ReadMessages},
+		{"search_messages", "Search messages by key and/or value content (contains / not contains) across partitions, bounded by time and result limits", h.SearchMessages},
+		{"wait_for_message", "Wait until a message with the given key is published (to verify publication)", h.WaitForMessage},
 	}
 	for _, t := range tools {
 		if err := server.RegisterTool(t.name, t.description, t.handler); err != nil {

@@ -98,6 +98,28 @@ func WithLogger(logger *zap.SugaredLogger) kafkaOptions {
 	}
 }
 
+// WithSearchTimeout fija el tiempo máximo de una lectura o búsqueda de mensajes.
+func WithSearchTimeout(d time.Duration) kafkaOptions {
+	return func(c *Client) error {
+		if d <= 0 {
+			return errors.New("search timeout must be positive")
+		}
+		c.searchTimeout = d
+		return nil
+	}
+}
+
+// WithWaitMaxTimeout fija el timeout máximo que admite wait_for_message.
+func WithWaitMaxTimeout(d time.Duration) kafkaOptions {
+	return func(c *Client) error {
+		if d <= 0 {
+			return errors.New("wait max timeout must be positive")
+		}
+		c.waitMax = d
+		return nil
+	}
+}
+
 // WithSchemaRegistryURL configura el registry (API ccompat, sin autenticación) para decodificar Avro.
 // Vacío deja los values Avro sin decodificar.
 func WithSchemaRegistryURL(url string) kafkaOptions {

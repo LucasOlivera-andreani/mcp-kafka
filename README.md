@@ -20,6 +20,11 @@ El servidor es de **solo lectura** y usa franz-go.
 - **Describe Topic**: detalle de un topic, con sus particiones
 - **List Consumer Groups** (`list_consumer_groups`): grupos de consumo con su estado; parámetro opcional `topic` para filtrar por topic consumido
 - **Get Consumer Lag** (`get_consumer_lag`): por `group` (y `topic` opcional) devuelve offset confirmado, offset final y lag por partición, más el total. Informa "sin offsets confirmados" si el grupo no tiene commits y error si el grupo no existe. Solo consulta; nunca confirma ni modifica offsets.
+- **Read Messages** (`read_messages`): lee `limit` mensajes (default 10, máx. 1000) de `topic`/`partition` desde `offset`, sin grupo de consumo ni commit. Valida el rango de offsets y la partición. Cada mensaje trae topic, partición, offset, key, value, headers y timestamp.
+- **Search Messages** (`search_messages`): busca en todas las particiones (o en `partitions`) por `key` exacta, `contains` o `not_contains` sobre el value (texto o Avro decodificado a JSON, distingue mayúsculas; los filtros se combinan con AND). Los nulos y los no interpretables no cumplen `contains` ni `not_contains`. Recorre cada partición hasta el offset final capturado al empezar, acotado por `max_results` (default 100, máx. 1000), `timeout_seconds` (tope `--search-timeout`, default 30 s) y `start_offset` opcional. Responde `truncated` y el último offset recorrido por partición.
+- **Wait For Message** (`wait_for_message`): espera hasta `timeout_seconds` (tope `--wait-max-timeout`, default 60 s; informa `effective_timeout` y `timeout_capped`) un mensaje con la `key` dada en cualquier partición, desde "ahora" (default), `from_offset` o `since` (RFC3339). Para verificar que se publicó algo.
+
+Los values se devuelven con tope de 8 KiB por mensaje (`value_truncated`); el filtro se evalúa sobre el value completo.
 
 Las tools de escritura (create/delete topic, produce) permanecen implementadas pero deshabilitadas (no se registran).
 
@@ -109,6 +114,8 @@ The following flags should be used to configure the Kafka client:
 --sasl-mechanism=PLAIN            # PLAIN | SCRAM-SHA-256 | SCRAM-SHA-512
 --tls-ca-file=/ruta/ca.pem        # CA adicional para TLS
 --request-timeout=10s
+--search-timeout=30s
+--wait-max-timeout=60s
 --schema-registry-url=http://localhost:8081/apis/ccompat/v7   # Apicurio (API compatible con Confluent), sin autenticación
 
 ```

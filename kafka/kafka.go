@@ -37,6 +37,8 @@ type Client struct {
 
 	schemaRegistryURL string
 	decoder           *Decoder
+	searchTimeout     time.Duration
+	waitMax           time.Duration
 }
 
 // Decoder devuelve el decodificador de values configurado para este cliente.
@@ -44,7 +46,8 @@ func (c *Client) Decoder() *Decoder { return c.decoder }
 
 // NewClient creates a new kafka client
 func NewClient(opts ...kafkaOptions) (*Client, error) {
-	client := Client{requestTimeout: defaultRequestTimeout, logger: zap.NewNop().Sugar()}
+	client := Client{requestTimeout: defaultRequestTimeout, logger: zap.NewNop().Sugar(),
+		searchTimeout: defaultSearchTimeout, waitMax: defaultWaitMax}
 	for _, opt := range opts {
 		if err := opt(&client); err != nil {
 			return nil, err

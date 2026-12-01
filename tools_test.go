@@ -23,7 +23,7 @@ func TestRegisterToolsReadOnly(t *testing.T) {
 			t.Errorf("la tool %s no debe estar registrada", banned)
 		}
 	}
-	for _, want := range []string{"list_topics", "describe_topic", "list_consumer_groups", "get_consumer_lag"} {
+	for _, want := range []string{"list_topics", "describe_topic", "list_consumer_groups", "get_consumer_lag", "read_messages", "search_messages", "wait_for_message"} {
 		if !got[want] {
 			t.Errorf("falta la tool %s", want)
 		}
