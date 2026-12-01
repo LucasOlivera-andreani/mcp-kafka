@@ -97,3 +97,12 @@ func WithLogger(logger *zap.SugaredLogger) kafkaOptions {
 		return nil
 	}
 }
+
+// WithSchemaRegistryURL configura el registry (API ccompat, sin autenticación) para decodificar Avro.
+// Vacío deja los values Avro sin decodificar.
+func WithSchemaRegistryURL(url string) kafkaOptions {
+	return func(c *Client) error {
+		c.schemaRegistryURL = strings.TrimSpace(url)
+		return nil
+	}
+}

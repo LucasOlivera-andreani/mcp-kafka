@@ -34,7 +34,13 @@ type Client struct {
 	verbose          bool
 	consumerGroupID  string
 	requestTimeout   time.Duration
+
+	schemaRegistryURL string
+	decoder           *Decoder
 }
+
+// Decoder devuelve el decodificador de values configurado para este cliente.
+func (c *Client) Decoder() *Decoder { return c.decoder }
 
 // NewClient creates a new kafka client
 func NewClient(opts ...kafkaOptions) (*Client, error) {
@@ -79,6 +85,10 @@ func NewClient(opts ...kafkaOptions) (*Client, error) {
 	}
 	client.kgo = cl
 	client.admin = kadm.NewClient(cl)
+	client.decoder = &Decoder{Logger: client.logger}
+	if client.schemaRegistryURL != "" {
+		client.decoder.Resolver = NewHTTPSchemaResolver(client.schemaRegistryURL)
+	}
 	return &client, nil
 }
 

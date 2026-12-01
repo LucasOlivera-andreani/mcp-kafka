@@ -48,6 +48,7 @@ func main() {
 	saslMechanism := flag.String("sasl-mechanism", "PLAIN", "SASL mechanism: PLAIN, SCRAM-SHA-256 or SCRAM-SHA-512")
 	tlsCAFile := flag.String("tls-ca-file", "", "PEM file with an extra CA to verify the brokers certificate (TLS)")
 	requestTimeout := flag.Duration("request-timeout", 10*time.Second, "Maximum duration of a Kafka admin request")
+	schemaRegistryURL := flag.String("schema-registry-url", "", "Base URL of the Confluent-compatible API of Apicurio Registry (e.g. http://host:8081/apis/ccompat/v7). Empty disables Avro decoding")
 	flag.Parse()
 
 	bootstrapServers := strings.Split(*bootstrapServersFlag, ",")
@@ -60,6 +61,7 @@ func main() {
 		kafka.WithSASLMechanism(*saslMechanism),
 		kafka.WithTLSCAFile(*tlsCAFile),
 		kafka.WithRequestTimeout(*requestTimeout),
+		kafka.WithSchemaRegistryURL(*schemaRegistryURL),
 		kafka.WithLogger(logger),
 	)
 	if err != nil {

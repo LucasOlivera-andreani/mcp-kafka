@@ -109,12 +109,19 @@ The following flags should be used to configure the Kafka client:
 --sasl-mechanism=PLAIN            # PLAIN | SCRAM-SHA-256 | SCRAM-SHA-512
 --tls-ca-file=/ruta/ca.pem        # CA adicional para TLS
 --request-timeout=10s
+--schema-registry-url=http://localhost:8081/apis/ccompat/v7   # Apicurio (API compatible con Confluent), sin autenticación
 
 ```
 
 TLS se activa con el esquema `ssl://` en los brokers (`--bootstrap-servers=ssl://host:9093`); sin esquema o con `plaintext://` no se usa TLS. No se pueden mezclar esquemas. El certificado del broker siempre se verifica.
 
 Entorno local de prueba con TLS: `go run ./tools/gencerts` genera `certs/` y `docker compose up -d broker` expone `ssl://localhost:9093`.
+
+### Avro con Apicurio Registry
+
+Los values con formato Confluent (byte `0x00` + id de schema de 4 bytes) se decodifican a JSON consultando el registry. `--schema-registry-url` es la base de la API ccompat: con Apicurio 3 es `http://host:PUERTO/apis/ccompat/v7` (Apicurio 2.x usa `v6`). El registry se consulta sin credenciales; los schemas se cachean por id en memoria. Si el registry falla o el id no existe, el mensaje se devuelve sin decodificar junto con el error. Sin URL configurada los values Avro se devuelven sin decodificar y con una advertencia. Las respuestas del registry tienen tope de 1 MiB y timeout de 10 s.
+
+Para probar localmente: `docker compose up -d apicurio broker` y `go run ./tools/loadavro` (registra un schema y publica 5 mensajes Avro en `test-avro`).
 
 ## Contributing
 
