@@ -33,7 +33,7 @@
  },
  "ES_SPEC1_019": {
   "pass": true,
-  "detail": "C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-slehxvjo\\clusters.json"
+  "detail": "C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-mdfakfyg\\clusters.json"
  },
  "ES_SPEC1_021": {
   "pass": true,
@@ -81,15 +81,15 @@
  },
  "ES_SPEC1_020": {
   "pass": true,
-  "detail": "handler returned an error: el catálogo \"C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-xpwq45nm\\clusters.json\" no es un JSON válido: invalid character 'n' looking for beginning of object key string"
+  "detail": "handler returned an error: el catálogo \"C:\\Users\\Luks\\AppData\\Local\\Temp\\c7757-lr_y00q_\\clusters.json\" no es un JSON válido: invalid character 'n' looking for beginning of object key string"
  },
  "ES_SPEC1_022": {
   "pass": true,
   "detail": "3 registros catalog.changed"
  },
  "ES_SPEC1_023": {
-  "pass": false,
-  "detail": "{\"id\": 3, \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\n  \\\"name\\\": \\\"local\\\",\\n  \\\"bootstrap_servers\\\": \\\"PLAINTEXT://localhost:9092\\\",\\n  \\\"schema_registry_url\\\": \\\"http://localhost:8081/apis/ccompat/v7\\\",\\n  \\\"origin\\\": \\\"usuario\\\",\\n  \\\"verified\\\": true\\n}\", \"type\": \"text\"}], \"isError\": "
+  "pass": true,
+  "detail": "{\"id\": 3, \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"failed to unmarshal arguments: el cat\\u00e1logo no admite credenciales (\\\"username\\\"); no se guard\\u00f3 nada\", \"type\": \"text\"}], \"isError\": true}}"
  },
  "ES_SPEC2_001": {
   "pass": true,
@@ -101,7 +101,7 @@
  },
  "ES_SPEC2_003": {
   "pass": true,
-  "detail": "handler returned an error: el certificado del broker no es confiable (revise --tls-ca-file): unable to dial: tls: failed to verify certificate: x509: certificate signed by unknown authority"
+  "detail": "handler returned an error: el certificado del broker no es confiable (revise tls_ca_file del cluster en el catálogo): unable to dial: tls: failed to verify certificate: x509: certificate signed by unknown authority"
  },
  "ES_SPEC2_004": {
   "pass": true,

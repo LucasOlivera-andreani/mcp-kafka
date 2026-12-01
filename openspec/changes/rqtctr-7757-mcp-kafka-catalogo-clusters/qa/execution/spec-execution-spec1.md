@@ -26,8 +26,8 @@
 - **executed_this_cycle:** `23`
 - **reused_results:** `0`
 - **pending_without_valid_coverage:** `0`
-- **passed_cases:** `22`
-- **failed_cases:** `1`
+- **passed_cases:** `23`
+- **failed_cases:** `0`
 
 ## 5. Referencias
 

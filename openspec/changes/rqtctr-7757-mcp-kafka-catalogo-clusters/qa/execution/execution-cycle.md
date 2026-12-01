@@ -40,8 +40,8 @@
 
 - **planned_cases:** `27`
 - **executed_cases:** `27`
-- **passed_cases:** `26`
-- **failed_cases:** `1`
+- **passed_cases:** `27`
+- **failed_cases:** `0`
 - **blocked_cases:** `0`
 - **not_executed_cases:** `0`
 - **result:** `parcial`
@@ -54,6 +54,6 @@
 
 ## 8. Conclusión del ciclo
 
-- **conclusion:** `26 de 27 casos pasaron; ES_SPEC1_023 falló (QA-01).`
+- **conclusion:** `27 de 27 casos pasaron tras la revalidación de sdd-fix (corrida inicial: 26 de 27; ES_SPEC1_023 falló por QA-01, corregido en b930b5e).`
 - **limitations:** `Ejecución directa por driver MCP stdio contra docker compose local; sin validator/reporter.`
 - **follow_up_reference:** `QA-01..QA-04 en scan-qa.md`

@@ -1,7 +1,7 @@
-{"level":"info","ts":1796162412.1488264,"caller":"mcp-kafka/main.go:39","msg":"Starting mcp-kafka version "}
-{"level":"info","ts":1796162412.1503873,"caller":"catalog/catalog.go:204","msg":"catalog.changed","op":"add","cluster":"local"}
-{"level":"info","ts":1796162412.1503873,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"add_cluster","cluster":"local","topic":"","duration_ms":0}
-{"level":"info","ts":1796162412.1520424,"caller":"catalog/catalog.go:204","msg":"catalog.changed","op":"update","cluster":"local"}
-{"level":"info","ts":1796162412.1520424,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"update_cluster","cluster":"local","topic":"","duration_ms":0}
-{"level":"info","ts":1796162412.1536343,"caller":"catalog/catalog.go:204","msg":"catalog.changed","op":"remove","cluster":"local"}
-{"level":"info","ts":1796162412.1536343,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"remove_cluster","cluster":"local","topic":"","duration_ms":1}
+{"level":"info","ts":1796162948.5407906,"caller":"mcp-kafka/main.go:39","msg":"Starting mcp-kafka version "}
+{"level":"info","ts":1796162948.5423698,"caller":"catalog/catalog.go:209","msg":"catalog.changed","op":"add","cluster":"local"}
+{"level":"info","ts":1796162948.5423698,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"add_cluster","cluster":"local","topic":"","duration_ms":1}
+{"level":"info","ts":1796162948.5440183,"caller":"catalog/catalog.go:209","msg":"catalog.changed","op":"update","cluster":"local"}
+{"level":"info","ts":1796162948.5440183,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"update_cluster","cluster":"local","topic":"","duration_ms":0}
+{"level":"info","ts":1796162948.5455878,"caller":"catalog/catalog.go:209","msg":"catalog.changed","op":"remove","cluster":"local"}
+{"level":"info","ts":1796162948.5455878,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"remove_cluster","cluster":"local","topic":"","duration_ms":1}

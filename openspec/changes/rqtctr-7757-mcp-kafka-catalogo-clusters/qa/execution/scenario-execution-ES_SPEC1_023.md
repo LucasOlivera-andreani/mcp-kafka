@@ -11,16 +11,16 @@
 
 ## 2. Resultado
 
-- **result:** `failed`
-- **result_reason:** `add_cluster ignora username/password y guarda la entrada en vez de rechazar los parámetros`
+- **result:** `passed`
+- **result_reason:** `Revalidación sdd-fix: add_cluster rechaza username/password y no guarda la entrada (corrida inicial: failed, QA-01)`
 - **bug_ref:** `QA-01`
-- **finding_id:** `no aplica`
+- **finding_id:** `QA-01`
 
 ## 3. Evidencia
 
 - **evidence_reference:** `.qa/evidence/run-7757-verify/results.json, .qa/evidence/run-7757-verify/go-test-v.txt`
 - **executed_at:** `2026-12-01T19:05:00`
-- **execution_context_reference:** `local: Kafka 9092/9093 TLS, Apicurio 8081; commit 1a2da1e`
+- **execution_context_reference:** `local: Kafka 9092/9093 TLS, Apicurio 8081; commit 88f499d (revalidación sdd-fix)`
 
 ## 4. Validez frente a cambios
 

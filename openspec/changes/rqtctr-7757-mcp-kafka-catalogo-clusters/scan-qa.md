@@ -62,3 +62,16 @@ Versión vigente: v1 de las 2 scenarios-spec. Todos los casos están activos. Lo
 - Registro de ejecución: `qa/execution/` (execution-cycle, 2 spec-execution, 27 scenario-execution).
 - Build probado: `1a2da1e`. Ejecución directa (sin qa-validator ni qa-reporter).
 - Calidad y seguridad: No evaluado (skills pendientes).
+
+## Revalidación (sdd-fix)
+
+Build `88f499d`; driver `.qa/evidence/run7757_driver.py` y `go test ./...` sobre el código corregido.
+
+| Hallazgo | Corrección | Resultado |
+|---|---|---|
+| QA-01 | `add_cluster`/`update_cluster` rechazan `username`, `password` y `sasl_mechanism` sin guardar (b930b5e) | ES_SPEC1_023 pasó |
+| QA-02 | El error remite al `tls_ca_file` del cluster en el catálogo (24b57d9) | ES_SPEC2_003 pasó con el mensaje nuevo |
+| QA-04 | `add_cluster`/`update_cluster` validan que `tls_ca_file` exista (88f499d) | test `TestAddMissingCAFile` |
+| QA-03 | Omitido por decisión del usuario | No ejecutado |
+
+Totales tras revalidación: 27 ejecutados, 27 pasados, 0 fallados.
