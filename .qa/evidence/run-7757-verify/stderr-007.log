@@ -1,0 +1,14 @@
+{"level":"info","ts":1796162411.8759036,"caller":"mcp-kafka/main.go:39","msg":"Starting mcp-kafka version "}
+{"level":"info","ts":1796162411.8779957,"caller":"catalog/catalog.go:204","msg":"catalog.changed","op":"add","cluster":"local"}
+{"level":"info","ts":1796162411.8779957,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"add_cluster","cluster":"local","topic":"","duration_ms":1}
+{"level":"info","ts":1796162411.8791482,"caller":"mcp-kafka/pool.go:63","msg":"catalog.client.created","cluster":"local"}
+{"level":"info","ts":1796162411.8977082,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_topics","cluster":"local","topic":"","duration_ms":18,"result_count":1}
+{"level":"info","ts":1796162411.9029408,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_consumer_groups","cluster":"local","topic":"","duration_ms":5,"result_count":0}
+{"level":"info","ts":1796162411.9034767,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_topics","cluster":"local","topic":"","duration_ms":0,"result_count":1}
+{"level":"info","ts":1796162411.9045308,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_consumer_groups","cluster":"local","topic":"","duration_ms":1,"result_count":0}
+{"level":"info","ts":1796162411.9050546,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_topics","cluster":"local","topic":"","duration_ms":0,"result_count":1}
+{"level":"info","ts":1796162411.906108,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_consumer_groups","cluster":"local","topic":"","duration_ms":1,"result_count":0}
+{"level":"info","ts":1796162411.9066315,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_topics","cluster":"local","topic":"","duration_ms":0,"result_count":1}
+{"level":"info","ts":1796162411.907673,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_consumer_groups","cluster":"local","topic":"","duration_ms":1,"result_count":0}
+{"level":"info","ts":1796162411.907673,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_topics","cluster":"local","topic":"","duration_ms":0,"result_count":1}
+{"level":"info","ts":1796162411.9093406,"caller":"mcp-kafka/handler.go:28","msg":"tool.invoked","tool":"list_consumer_groups","cluster":"local","topic":"","duration_ms":1,"result_count":0}

@@ -1,0 +1,36 @@
+=== RUN   TestDefaultsWithoutFile
+--- PASS: TestDefaultsWithoutFile (0.00s)
+=== RUN   TestResolveErrors
+--- PASS: TestResolveErrors (0.00s)
+=== RUN   TestAddAndPersist
+--- PASS: TestAddAndPersist (0.00s)
+=== RUN   TestAddInvalid
+--- PASS: TestAddInvalid (0.00s)
+=== RUN   TestUpdateAndOverride
+--- PASS: TestUpdateAndOverride (0.00s)
+=== RUN   TestRemove
+--- PASS: TestRemove (0.01s)
+=== RUN   TestCorruptFileNotOverwritten
+--- PASS: TestCorruptFileNotOverwritten (0.00s)
+=== RUN   TestAtomicWriteLeavesNoTemp
+--- PASS: TestAtomicWriteLeavesNoTemp (0.00s)
+=== RUN   TestConcurrentUse
+--- PASS: TestConcurrentUse (0.27s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka/catalog	0.985s
+=== RUN   TestClusterToolsLifecycle
+--- PASS: TestClusterToolsLifecycle (0.01s)
+=== RUN   TestClusterEntriesAgainstLocalBroker
+--- PASS: TestClusterEntriesAgainstLocalBroker (0.22s)
+=== RUN   TestRemovedFlagsFailStartup
+--- PASS: TestRemovedFlagsFailStartup (1.63s)
+=== RUN   TestPoolRequiresCluster
+--- PASS: TestPoolRequiresCluster (0.00s)
+=== RUN   TestPoolReuseInvalidateConcurrent
+--- PASS: TestPoolReuseInvalidateConcurrent (0.00s)
+=== RUN   TestFormatTopicListNumbering
+--- PASS: TestFormatTopicListNumbering (0.00s)
+=== RUN   TestRegisterToolsReadOnly
+--- PASS: TestRegisterToolsReadOnly (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka	1.993s
