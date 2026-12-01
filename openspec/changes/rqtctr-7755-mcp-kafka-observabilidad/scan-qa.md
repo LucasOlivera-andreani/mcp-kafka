@@ -34,6 +34,10 @@ Versión vigente: v1 de las 4 scenarios-spec. Todos los casos están activos.
 | ES_SPEC4_005 | activo | No ejecutado | QA-02 |
 | SG-001 a SG-005 (globales) | activo | No ejecutado | QA-03 |
 
+## Revalidación (sdd-fix)
+
+Tras el fix, ES_SPEC4_005 pasó (QA-02 cerrado, build `9b4b943`, `fix-qa02-test.txt`) y ES_SPEC4_002 pasó a citar `--bootstrap-servers` en `rqtctr-7755-spec4-scenarios-v2.md` (QA-01 cerrado). Totales vigentes: 32 planificados, 32 ejecutados, 32 pasados, 0 fallados, 0 no ejecutados. QA-03 omitido (ver fix.md). Veredicto vigente: CUMPLE para los 32 casos de las specs; escenarios globales sin ejecutar.
+
 ## Evidencia
 
 - Carpeta: `.qa/evidence/run-20261201-171616/` (`go-test-v.txt`, `vet.txt`, `mcp-stdio.json`, `results.md`, `commit.txt`).

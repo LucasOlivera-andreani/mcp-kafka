@@ -1,0 +1,4 @@
+=== RUN   TestFormatTopicListNumbering
+--- PASS: TestFormatTopicListNumbering (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka	0.201s
