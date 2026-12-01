@@ -18,6 +18,8 @@ El servidor es de **solo lectura** y usa franz-go.
 
 - **List Topics**: lista los topics del cluster
 - **Describe Topic**: detalle de un topic, con sus particiones
+- **List Consumer Groups** (`list_consumer_groups`): grupos de consumo con su estado; parámetro opcional `topic` para filtrar por topic consumido
+- **Get Consumer Lag** (`get_consumer_lag`): por `group` (y `topic` opcional) devuelve offset confirmado, offset final y lag por partición, más el total. Informa "sin offsets confirmados" si el grupo no tiene commits y error si el grupo no existe. Solo consulta; nunca confirma ni modifica offsets.
 
 Las tools de escritura (create/delete topic, produce) permanecen implementadas pero deshabilitadas (no se registran).
 

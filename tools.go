@@ -21,6 +21,8 @@ func registerTools(server toolRegistrar, h *KafkaHandler) error {
 	}{
 		{"list_topics", "List all available topics", h.ListTopics},
 		{"describe_topic", "Describe a kafka topic", h.DescribeTopic},
+		{"list_consumer_groups", "List consumer groups with their state, optionally filtered by topic", h.ListConsumerGroups},
+		{"get_consumer_lag", "Get consumer lag (committed offset, end offset, lag) of a group per topic and partition", h.GetConsumerLag},
 	}
 	for _, t := range tools {
 		if err := server.RegisterTool(t.name, t.description, t.handler); err != nil {
