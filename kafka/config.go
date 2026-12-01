@@ -21,13 +21,14 @@ func ParseBrokers(servers []string) (addrs []string, useTLS bool, err error) {
 		if s == "" {
 			continue
 		}
+		lower := strings.ToLower(s)
 		switch {
-		case strings.HasPrefix(s, "ssl://"):
+		case strings.HasPrefix(lower, "ssl://"):
 			tlsCount++
-			s = strings.TrimPrefix(s, "ssl://")
-		case strings.HasPrefix(s, "plaintext://"):
+			s = s[len("ssl://"):]
+		case strings.HasPrefix(lower, "plaintext://"):
 			plainCount++
-			s = strings.TrimPrefix(s, "plaintext://")
+			s = s[len("plaintext://"):]
 		case strings.Contains(s, "://"):
 			return nil, false, fmt.Errorf("esquema no soportado en %q: use ssl:// o plaintext://", s)
 		default:

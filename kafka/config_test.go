@@ -16,6 +16,7 @@ func TestParseBrokers(t *testing.T) {
 		wantErr bool
 	}{
 		{"ssl", []string{"ssl://a:9093", "ssl://b:9093"}, true, false},
+		{"ssl mayúsculas", []string{"SSL://a:443"}, true, false},
 		{"plaintext", []string{"plaintext://a:9092"}, false, false},
 		{"sin esquema", []string{"a:9092"}, false, false},
 		{"mezcla", []string{"ssl://a:9093", "b:9092"}, false, true},
