@@ -33,6 +33,8 @@ El servidor SHALL exponer únicamente tools de lectura. `create_topic`, `delete_
 - **WHEN** un cliente MCP lista las tools
 - **THEN** no aparecen las tools de escritura ni `consume_messages`
 - **AND** aparecen las tools de topics, lag, lectura, búsqueda y verificación
+- **AND** aparecen las tools de consulta del registry (`list_subjects`, `get_schema`, `list_schema_versions`, `get_schema_by_id`, `check_schema_compatibility` y `get_compatibility_config`)
+- **AND** no aparece ninguna tool que registre o borre esquemas o subjects
 
 ### Requirement: Listado y descripción de topics
 `list_topics` y `describe_topic` SHALL conservar su formato de texto, con `list_topics` numerando cada topic correctamente (1, 2, 3…).
