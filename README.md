@@ -17,6 +17,7 @@ The mcp-kafka server provides the following Kafka operations:
 El servidor es de **solo lectura** y usa franz-go.
 
 - **Cluster catalog**: `list_clusters`, `add_cluster`, `update_cluster`, `remove_cluster` (ver más abajo)
+- **Schema Registry (Apicurio)**: `list_subjects`, `get_schema`, `list_schema_versions`, `get_schema_by_id`, `check_schema_compatibility`, `get_compatibility_config` (ver "Avro con Apicurio Registry")
 - **List Topics**: lista los topics del cluster
 - **Describe Topic**: detalle de un topic, con sus particiones
 - **List Consumer Groups** (`list_consumer_groups`): grupos de consumo con su estado; parámetro opcional `topic` para filtrar por topic consumido
@@ -124,6 +125,10 @@ Entorno local de prueba con TLS: `go run ./tools/gencerts` genera `certs/` y `do
 ### Avro con Apicurio Registry
 
 Los values con formato Confluent (byte `0x00` + id de schema de 4 bytes) se decodifican a JSON consultando el registry. `schema_registry_url` (del cluster) es la base de la API ccompat: con Apicurio 3 es `http://host:PUERTO/apis/ccompat/v7` (Apicurio 2.x usa `v6`). El registry se consulta sin credenciales; los schemas se cachean por id en memoria. Si el registry falla o el id no existe, el mensaje se devuelve sin decodificar junto con el error. Sin URL de registry válida los values Avro se devuelven sin decodificar y con una advertencia. Las respuestas del registry tienen tope de 1 MiB y timeout de 10 s.
+
+#### Tools de Schema Registry (solo lectura, solo Avro)
+
+Todas exigen `cluster` y consultan el registry de ese cluster: `list_subjects` (filtro opcional por `topic`), `get_schema` (por `topic` → `<topic>-value`, `include_key` para la clave, o por `subject`; `version` opcional), `list_schema_versions`, `get_schema_by_id`, `check_schema_compatibility` (no registra nada) y `get_compatibility_config`. Para diagnosticar un error de (de)serialización: `get_schema` del topic para ver versión y `schema_id`, y `get_schema_by_id` con el id que reporta el error. Schemas no Avro se rechazan.
 
 Para probar localmente: `docker compose up -d apicurio broker` y `go run ./tools/loadavro` (registra un schema y publica 5 mensajes Avro en `test-avro`).
 

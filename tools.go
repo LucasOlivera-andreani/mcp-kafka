@@ -30,6 +30,12 @@ func registerTools(server toolRegistrar, h *KafkaHandler) error {
 		{"add_cluster", "Add a cluster (Kafka + Schema Registry pair) to the local catalog. Does not accept credentials", h.AddCluster},
 		{"update_cluster", "Update brokers, schema registry or CA of a cluster; updating a company default creates an override", h.UpdateCluster},
 		{"remove_cluster", "Remove a user cluster, or restore a company default overridden by the user. Company defaults cannot be deleted", h.RemoveCluster},
+		{"list_subjects", "List the subjects of the Schema Registry (Apicurio) of a cluster, optionally filtered by topic name. Read-only", h.ListSubjects},
+		{"get_schema", "Get the Avro schema, version and schema_id of a topic (<topic>-value, optionally the key) or a subject, from the Schema Registry of a cluster. Read-only", h.GetSchema},
+		{"list_schema_versions", "List the versions of a subject with their schema_id. Read-only", h.ListSchemaVersions},
+		{"get_schema_by_id", "Get the Avro schema of a schema_id (the 4 bytes after the magic byte of a Confluent-format message); useful to diagnose deserialization errors such as unknown id. Read-only", h.GetSchemaByID},
+		{"check_schema_compatibility", "Check whether a candidate Avro schema is compatible with a subject version without registering it. Read-only", h.CheckSchemaCompatibility},
+		{"get_compatibility_config", "Get the global compatibility level of the registry and, optionally, the one of a subject. Read-only", h.GetCompatibilityConfig},
 	}
 	for _, t := range tools {
 		if err := server.RegisterTool(t.name, t.description, t.handler); err != nil {
