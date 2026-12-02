@@ -6,7 +6,7 @@
 |---|---|
 | Casos planificados | 32 |
 | Casos ejecutados | 32 |
-| Pasados | 31 |
+| Pasados | 31 (34/34 tras la revalidación) |
 | Fallados | 1 |
 | No ejecutados | 0 |
 
@@ -66,3 +66,7 @@ Versión vigente: v1 de las 2 scenarios-spec. Todos los casos están activos. ES
 - Registro de ejecución: `qa/execution/` (execution-cycle, 2 spec-execution, 32 scenario-execution).
 - Build probado: `90dffa9`. Ejecución directa (sin qa-validator ni qa-reporter).
 - Calidad y seguridad: No evaluado (skills pendientes).
+
+## Revalidación (sdd-fix)
+
+Build `7bafe05`; driver `.qa/evidence/run7759_driver.py` sobre el código corregido: 34/34 (ES_SPEC1_022 ahora pasa). QA-01 resuelto; QA-02 y QA-03 omitidos (ver fix.md).

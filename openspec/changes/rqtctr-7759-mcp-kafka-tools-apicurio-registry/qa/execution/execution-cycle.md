@@ -34,8 +34,8 @@
 
 - **planned_cases:** `32`
 - **executed_cases:** `32`
-- **passed_cases:** `31`
-- **failed_cases:** `1 (ES_SPEC1_022)`
+- **passed_cases:** `32`
+- **failed_cases:** `0`
 - **blocked_cases:** `0`
 - **result:** `parcial`
 
@@ -46,4 +46,4 @@
 
 ## 8. Conclusión del ciclo
 
-- **conclusion:** `31 de 32 pasaron; ES_SPEC1_022 falló (QA-01). ES_SPEC1_026 se verificó además con go test (TestCompatibilityToolsAndReadOnly). Escenarios globales no ejecutados (QA-03).`
+- **conclusion:** `32 de 32 pasaron tras la revalidación de sdd-fix (corrida inicial 31 de 32: ES_SPEC1_022 falló por QA-01, corregido en commit fix). ES_SPEC1_026 se verificó además con go test (TestCompatibilityToolsAndReadOnly). Escenarios globales no ejecutados (QA-03).`
