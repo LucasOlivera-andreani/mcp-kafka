@@ -1,0 +1,43 @@
+=== RUN   TestRegistryToolsRequireValidCluster
+--- PASS: TestRegistryToolsRequireValidCluster (0.01s)
+=== RUN   TestListSubjectsFilterAndEmpty
+--- PASS: TestListSubjectsFilterAndEmpty (0.01s)
+=== RUN   TestGetSchemaVariants
+--- PASS: TestGetSchemaVariants (0.01s)
+=== RUN   TestCompatibilityToolsAndReadOnly
+--- PASS: TestCompatibilityToolsAndReadOnly (0.01s)
+=== RUN   TestPoolRegistry
+--- PASS: TestPoolRegistry (0.00s)
+=== RUN   TestPoolRegistryWithoutURL
+--- PASS: TestPoolRegistryWithoutURL (0.00s)
+=== RUN   TestRegisterToolsReadOnly
+--- PASS: TestRegisterToolsReadOnly (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka	0.257s
+testing: warning: no tests to run
+PASS
+ok  	github.com/kanapuli/mcp-kafka/catalog	0.668s [no tests to run]
+=== RUN   TestDecodeRegistryDown
+--- PASS: TestDecodeRegistryDown (0.00s)
+=== RUN   TestDecodeUnknownSchemaID
+--- PASS: TestDecodeUnknownSchemaID (0.00s)
+=== RUN   TestDecodeRegistryNotConfigured
+--- PASS: TestDecodeRegistryNotConfigured (0.00s)
+=== RUN   TestRegistrySubjectsAndSchema
+--- PASS: TestRegistrySubjectsAndSchema (0.00s)
+=== RUN   TestRegistryNotFoundErrorsNameCluster
+--- PASS: TestRegistryNotFoundErrorsNameCluster (0.00s)
+=== RUN   TestRegistryValidationMakesNoRequests
+--- PASS: TestRegistryValidationMakesNoRequests (0.00s)
+=== RUN   TestRegistryCompatibility
+--- PASS: TestRegistryCompatibility (0.00s)
+=== RUN   TestRegistryConfig
+--- PASS: TestRegistryConfig (0.00s)
+=== RUN   TestRegistryErrorsAndLimits
+--- PASS: TestRegistryErrorsAndLimits (0.01s)
+=== RUN   TestRegistryConcurrentCalls
+--- PASS: TestRegistryConcurrentCalls (0.00s)
+PASS
+ok  	github.com/kanapuli/mcp-kafka/kafka	0.165s
+?   	github.com/kanapuli/mcp-kafka/tools/gencerts	[no test files]
+?   	github.com/kanapuli/mcp-kafka/tools/loadavro	[no test files]
