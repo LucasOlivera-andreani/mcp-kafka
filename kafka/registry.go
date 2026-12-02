@@ -280,6 +280,10 @@ func (r *RegistryClient) CheckCompatibility(ctx context.Context, subject, versio
 	if err := ValidateAvroSchema(candidate); err != nil {
 		return nil, err
 	}
+	// Apicurio responde 200 "compatible" aunque el subject no exista: se verifica antes (QA-01).
+	if _, err := r.Schema(ctx, subject, version); err != nil {
+		return nil, err
+	}
 	payload, err := json.Marshal(map[string]string{"schema": candidate})
 	if err != nil {
 		return nil, err

@@ -36,6 +36,8 @@ func (s *stubRegistry) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`{"subject":"orders-key","version":1,"id":3,"schema":"{\"type\":\"string\"}"}`))
 	case "/compatibility/subjects/orders-value/versions/latest":
 		w.Write([]byte(`{"is_compatible":false,"messages":["campo total sin default"]}`))
+	case "/compatibility/subjects/fantasma-value/versions/latest":
+		w.Write([]byte(`{"is_compatible":true}`))
 	case "/config":
 		w.Write([]byte(`{"compatibilityLevel":"BACKWARD"}`))
 	case "/config/orders-value":
@@ -147,6 +149,10 @@ func TestCompatibilityToolsAndReadOnly(t *testing.T) {
 	out := responseText(t, r, err)
 	if !strings.Contains(out, "NO COMPATIBLE") || !strings.Contains(out, "campo total sin default") || !strings.Contains(out, "no fue registrado") {
 		t.Fatalf("incompatible: %s", out)
+	}
+	_, err = h.CheckSchemaCompatibility(ctx, CheckSchemaCompatibilityRequest{Cluster: "reg-local", Subject: "fantasma-value", Schema: testOrderSchema})
+	if err == nil || !strings.Contains(err.Error(), "fantasma-value") || !strings.Contains(err.Error(), "reg-local") {
+		t.Fatalf("subject inexistente debía fallar aunque el registry diga compatible: %v", err)
 	}
 	r, err = h.GetCompatibilityConfig(ctx, GetCompatibilityConfigRequest{Cluster: "reg-local"})
 	if out := responseText(t, r, err); !strings.Contains(out, "Nivel global: BACKWARD") {
