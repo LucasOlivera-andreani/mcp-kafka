@@ -1,0 +1,153 @@
+{
+ "results": {
+  "ES_SPEC1_001": {
+   "pass": true,
+   "detail": "handler returned an error: cluster es obligatorio; clusters disponibles: test, qa, prod-aks, prod-cce, reg-local, sin-registry, reg-caido, reg-500, reg-big, reg-proto"
+  },
+  "ES_SPEC1_002": {
+   "pass": true,
+   "detail": "handler returned an error: cluster \"x\" no existe; clusters disponibles: test, qa, prod-aks, prod-cce, reg-local, sin-registry, reg-caido, reg-500, reg-big, reg-proto"
+  },
+  "ES_SPEC1_003": {
+   "pass": true,
+   "detail": "handler returned an error: el cluster \"sin-registry\" no tiene registry configurado (schema_registry_url); use update_cluster para agregarlo"
+  },
+  "ES_SPEC1_004": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubjects: 13\n- it-1796155815925418400-value\n- it-1796155843261878700-value\n- it-1796156062221239500-value\n- it-1796156178381009800-value\n- it-1796156440485345500-value\n- it-1796162047539099700-value\n- it-1796162226569522800-value\n- it-1796162899175223400-value\n- it-1796208874544284500-value\n- q7759orders-key\n- q7759orders-value\n- q7759payments-value\n- test-avro-value\n"
+  },
+  "ES_SPEC1_005": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubjects: 2\n- q7759orders-key\n- q7759orders-value\nNota: el filtro \"q7759orders\" es por coincidencia parcial del nombre y puede incluir topics con prefijo común.\n"
+  },
+  "ES_SPEC1_006": {
+   "pass": true,
+   "detail": "El registry del cluster \"reg-local\" no tiene subjects que coincidan con \"zzz-inexistente\"."
+  },
+  "ES_SPEC1_007_a": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759orders-value\nVersión: 3\nschema_id: 13\nEsquema:\n{\"type\": \"record\", \"name\": \"Order\", \"namespace\": \"q7759\", \"fields\": [{\"name\": \"id\", \"type\": \"string\"}, {\"name\": \"nota\", \"type\": [\"null\", \"string\"], \"default\": null}, {\"name\": \"nota2\", \"type\": [\"null\", \"string\"], \"default\": null}]}\n"
+  },
+  "ES_SPEC1_007_b": {
+   "pass": true,
+   "detail": "20 respuestas, distintas=1"
+  },
+  "ES_SPEC1_008": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759orders-value\nVersión: 3\nschema_id: 13\nEsquema:\n{\"type\": \"record\", \"name\": \"Order\", \"namespace\": \"q7759\", \"fields\": [{\"name\": \"id\", \"type\": \"string\"}, {\"name\": \"nota\", \"type\": [\"null\", \"string\"], \"default\": null}, {\"name\": \"nota2\", \"type\": [\"null\", \"string\"], \"default\": null}]}\n\nCluster: reg-local\nSubject: q7759orders-key\nVersión: 1\nschema_id: 14\nEsquema:\n\"string\"\n"
+  },
+  "ES_SPEC1_009": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759orders-value\nVersión: 1\nschema_id: 11\nEsquema:\n{\"type\": \"record\", \"name\": \"Order\", \"namespace\": \"q7759\", \"fields\": [{\"name\": \"id\", \"type\": \"string\"}]}\n"
+  },
+  "ES_SPEC1_010": {
+   "pass": true,
+   "detail": "handler returned an error: el subject \"sin-esquema-value\" no existe en el registry del cluster \"reg-local\"; el topic \"sin-esquema\" no tiene el subject \"sin-esquema-value\": use list_subjects con topic \"sin-esquema\" para ver los subjects disponibles"
+  },
+  "ES_SPEC1_011": {
+   "pass": true,
+   "detail": "handler returned an error: la versión 99 del subject \"q7759orders-value\" no existe en el registry del cluster \"reg-local\" (o el subject no existe)"
+  },
+  "ES_SPEC1_012": {
+   "pass": true,
+   "detail": "['handler returned an error: indique topic o subject', 'handler returned an error: topic y subject son excluyentes: indique solo uno', 'handler returned an error: version inválida \"0\": debe ser un entero positivo o latest', 'handler returned an error: version inválida \"-1\": debe ser un entero positivo o latest', 'handler returned an error: version inválida \"abc\": debe ser un entero positivo o latest']"
+  },
+  "ES_SPEC1_013": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759orders-value\nVersiones: 3\n- versión 1 (schema_id 11)\n- versión 2 (schema_id 12)\n- versión 3 (schema_id 13)\n"
+  },
+  "ES_SPEC1_014": {
+   "pass": true,
+   "detail": "handler returned an error: el subject \"no-existe-value\" no existe en el registry del cluster \"reg-local\""
+  },
+  "ES_SPEC1_015": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nschema_id: 11\nEsquema:\n{\"type\": \"record\", \"name\": \"Order\", \"namespace\": \"q7759\", \"fields\": [{\"name\": \"id\", \"type\": \"string\"}]}\n"
+  },
+  "ES_SPEC1_016": {
+   "pass": true,
+   "detail": "handler returned an error: el schema_id 99999999 no existe en el registry del cluster \"reg-local\"; una causa frecuente es consultar el cluster equivocado"
+  },
+  "ES_SPEC1_017": {
+   "pass": true,
+   "detail": "['handler returned an error: schema_id inválido 0: debe ser un entero positivo', 'handler returned an error: schema_id inválido -3: debe ser un entero positivo', 'failed to unmarshal arguments: json: cannot unmarshal string into Go struct field GetSchemaByIDRequest.schema_id of type int']"
+  },
+  "ES_SPEC1_018": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759orders-value\nVersión de referencia: latest\nResultado: COMPATIBLE\nEl esquema candidato no fue registrado.\n"
+  },
+  "ES_SPEC1_019": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nSubject: q7759payments-value\nVersión de referencia: latest\nResultado: NO COMPATIBLE\nEl registry no informó los motivos.\nEl esquema candidato no fue registrado.\n"
+  },
+  "ES_SPEC1_020": {
+   "pass": true,
+   "detail": "['handler returned an error: el esquema candidato no es un JSON válido', 'handler returned an error: el esquema candidato no es un esquema Avro válido: avro: record must have an array of fields']"
+  },
+  "ES_SPEC1_021": {
+   "pass": true,
+   "detail": "[1, 2, 3] -> [1, 2, 3]"
+  },
+  "ES_SPEC1_022": {
+   "pass": false,
+   "detail": "('Cluster: reg-local\\nSubject: no-existe-value\\nVersión de referencia: latest\\nResultado: COMPATIBLE\\nEl esquema candidato no fue registrado.\\n', 'handler returned an error: la versión 99 del subject \"q7759orders-value\" no existe en el registry del cluster \"reg-local\" (o el subject no existe)')"
+  },
+  "ES_SPEC1_023": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nNivel global: BACKWARD\n"
+  },
+  "ES_SPEC1_024": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nNivel global: BACKWARD\nSubject q7759orders-value: nivel propio FULL (es el que aplica)\n"
+  },
+  "ES_SPEC1_025": {
+   "pass": true,
+   "detail": "Cluster: reg-local\nNivel global: BACKWARD\nSubject q7759payments-value: nivel propio NONE (es el que aplica)\n"
+  },
+  "ES_SPEC1_026": {
+   "pass": true,
+   "detail": "verificado en go test (TestCompatibilityToolsAndReadOnly): solo GET y POST /compatibility; registry sin cambios en 021"
+  },
+  "ES_SPEC1_027": {
+   "pass": true,
+   "detail": "6.03784,\"caller\":\"mcp-kafka/handler.go:28\",\"msg\":\"tool.invoked\",\"tool\":\"get_schema_by_id\",\"cluster\":\"reg-local\",\"topic\":\"\",\"duration_ms\":6,\"schema_id\":99999999,\"error\":\"el schema_id 99999999 no existe en el registry del cluster \\\"reg-local\\\"; una causa frecuente es consultar el cluster equivocado\"}\n"
+  },
+  "ES_SPEC1_028": {
+   "pass": true,
+   "detail": "handler returned an error: registry del cluster \"reg-caido\" inaccesible: Get \"http://127.0.0.1:1/apis/ccompat/v7/subjects\": dial tcp 127.0.0.1:1: connectex: No connection could be made because the target machine actively refused it."
+  },
+  "ES_SPEC1_029": {
+   "pass": true,
+   "detail": "handler returned an error: la respuesta del registry del cluster \"reg-big\" excede el tamaño máximo permitido (1048576 bytes)"
+  },
+  "ES_SPEC1_030": {
+   "pass": true,
+   "detail": "handler returned an error: el registry del cluster \"reg-500\" respondió 500: fallo interno de prueba"
+  },
+  "ES_SPEC1_031": {
+   "pass": true,
+   "detail": "handler returned an error: el registry del cluster \"reg-proto\" devolvió un esquema PROTOBUF: solo se soportan esquemas Avro"
+  },
+  "ES_SPEC2_001": {
+   "pass": true,
+   "detail": "17 tools"
+  },
+  "SG-001": {
+   "pass": true,
+   "detail": "diagnóstico: get_schema (007) + get_schema_by_id (015/016) encadenados"
+  }
+ },
+ "ids": {
+  "q7759orders-value": [
+   11,
+   12,
+   13
+  ],
+  "q7759orders-key": [
+   14
+  ],
+  "q7759payments-value": [
+   11
+  ]
+ }
+}
