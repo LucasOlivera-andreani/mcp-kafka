@@ -44,9 +44,44 @@ Tools de gestión: `list_clusters`, `add_cluster`, `update_cluster`, `remove_clu
 
 ## Installation
 
+### Downloading a release
+
+The latest published stable release is available at
+`https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest`.
+Its executables have stable names, so an installer can download them directly:
+
+- Linux x86-64: `https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest/download/mcp-kafka-linux-amd64`
+- Linux ARM64: `https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest/download/mcp-kafka-linux-arm64`
+- Windows x86-64: `https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest/download/mcp-kafka-windows-amd64.exe`
+- Windows ARM64: `https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest/download/mcp-kafka-windows-arm64.exe`
+
+The release also contains `SHA256SUMS` at
+`https://github.com/LucasOlivera-andreani/mcp-kafka/releases/latest/download/SHA256SUMS`.
+Installers should verify the downloaded executable against this file. When
+downloading both files, resolve the latest release once and use its versioned
+asset URLs to avoid mixing files if a new release is published concurrently.
+The GitHub API exposes the release tag and assets at
+`https://api.github.com/repos/LucasOlivera-andreani/mcp-kafka/releases/latest`.
+If the repository is private, access to the release and its assets requires
+GitHub authentication.
+On Linux, make the downloaded executable runnable with `chmod +x`.
+
+To publish a release, push a stable semantic version tag, for example:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release workflow tests the project, builds all four executables and
+publishes them under the tag. `latest` points to the highest published stable
+`vX.Y.Z` version, even when releases are published out of order. Concurrent
+release runs are serialized (up to 100 can wait; additional runs are
+canceled). Prerelease tags are not supported.
+
 ### Prerequisites
 
-- Go 1.24 or higher
+- Go 1.26 or higher (only required when building from source)
 - Acceso de red a algún cluster del catálogo
 
 ### Building from Source
