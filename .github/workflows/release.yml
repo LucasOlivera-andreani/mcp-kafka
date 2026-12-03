@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - 'v[0-9]*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a release (leave disabled to only test and build)
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -19,9 +26,14 @@ jobs:
       contents: write
     steps:
       - name: Validate release tag
+        if: github.event_name == 'push' || inputs.publish
         env:
           TAG: ${{ github.ref_name }}
         run: |
+          if [[ "${GITHUB_REF_TYPE}" != "tag" ]]; then
+            echo "Publishing requires selecting a tag ref: ${GITHUB_REF_NAME}" >&2
+            exit 1
+          fi
           if [[ ! "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
             echo "Release tag must be a stable version in the form vX.Y.Z: $TAG" >&2
             exit 1
@@ -56,16 +68,33 @@ jobs:
           (cd dist && sha256sum mcp-kafka-* > SHA256SUMS)
 
       - name: Publish release
+        if: github.event_name == 'push' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          existing=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases" \
-            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')
-          latest=$(printf '%s\n%s\n' "$existing" "$TAG" \
+          releases=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases" \
+            --jq '.[] | [.tag_name, (.draft | tostring), (.prerelease | tostring)] | @tsv')
+          existing_release=$(printf '%s\n' "$releases" \
+            | awk -F '\t' -v tag="$TAG" '$1 == tag { print $2 "\t" $3; exit }')
+          existing_stable=$(printf '%s\n' "$releases" \
+            | awk -F '\t' '$2 == "false" && $3 == "false" { print $1 }')
+          latest=$(printf '%s\n%s\n' "$existing_stable" "$TAG" \
             | grep -E '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' \
             | sort -V | tail -n 1)
-          if [[ "$latest" == "$TAG" ]]; then
+
+          if [[ -n "$existing_release" ]]; then
+            if [[ "$existing_release" != $'false\tfalse' ]]; then
+              echo "Release $TAG already exists as a draft or prerelease; refusing to overwrite it." >&2
+              exit 1
+            fi
+            gh release upload "$TAG" dist/* --clobber
+            if [[ "$latest" == "$TAG" ]]; then
+              gh release edit "$TAG" --latest
+            else
+              gh release edit "$latest" --latest
+            fi
+          elif [[ "$latest" == "$TAG" ]]; then
             gh release create "$TAG" dist/* --verify-tag --generate-notes --latest
           else
             gh release create "$TAG" dist/* --verify-tag --generate-notes --latest=false
